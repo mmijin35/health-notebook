@@ -23,9 +23,11 @@
    COLOUR and TYPE: warm paper #f0efeb, pure black ink, greys for inactive, one muted red only for out-of-range; Pretendard + Archivo Expanded numerals
    LAYOUT: one centred column, ruled rows that expand to edit, bottom bar with a pill for 오늘 and grey icons */
 :root{color-scheme:light dark;
---paper:light-dark(#f0efeb,#262624);--ink:light-dark(#0c0c0c,#e2e0da);--mute:light-dark(#6f6e69,#a29f98);
---grey:light-dark(#a3a29c,#6f6e69);--soft:light-dark(#e4e3de,#353532);--card:light-dark(#f7f6f3,#2f2f2c);
---rule:light-dark(#0c0c0c,#5e5d58);--red:light-dark(#c4392d,#f08a7c);
+--paper:light-dark(#f4f1e9,#23221f);--ink:light-dark(#1d1b18,#ebe7de);--mute:light-dark(#67645d,#a9a59c);
+--grey:light-dark(#9d9a92,#75726b);--soft:light-dark(#e6e2d8,#34332f);--card:light-dark(#fbf9f4,#2c2b28);
+--rule:light-dark(#1d1b18,#6a6760);--red:light-dark(#b83a2e,#f0907f);
+--line:light-dark(#d3d0c6,#46443f);--pen:light-dark(#35506d,#a7b9cd);--field:transparent;
+--hl:light-dark(#d8c48c,#6b5d33);--hlink:var(--ink);--tint:light-dark(#ebe6da,#2f2d29);
 --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 --wide:"Archivo","Pretendard Variable",Pretendard,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -70,7 +72,13 @@ main{max-width:760px;margin:0 auto;padding:0 max(5vw,18px) 28px}
 .rh .ii{color:var(--mute)}.rh svg.i{width:20px;height:20px}
 .rh .chev{width:16px;height:16px;color:var(--grey);transition:transform .2s}
 .rl.open .chev{transform:rotate(180deg)}
-.ed{padding:4px 0 18px}
+.ed{padding:6px 0 22px}.rl{padding:2px 0}.rh{min-height:60px}
+.add.intake{display:grid;gap:8px}.frow{display:flex;gap:8px;align-items:center}.frow .fn{flex:0 0 4.6em;font-weight:700;line-height:1.2}.frow .fn small{display:block;color:var(--mute);font-weight:500;font-size:12px}.frow select,.frow input{flex:1;width:0}
+.itot{background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 16px 8px;margin:0 0 14px}.itot p{margin:0 0 4px;font-size:13px;font-weight:600;opacity:.75}.itot .irow{border-color:color-mix(in srgb,var(--paper) 22%,transparent)}
+.irow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--grey)}.irow:last-child{border-bottom:0}.irow span{font-weight:600}.irow b{font-family:var(--wide);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.ilist{margin-top:8px}.ild{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--grey)}.ild>b{font-variant-numeric:tabular-nums;padding-top:7px}.ild>b small{color:var(--mute);font-weight:500}.ild .irow b{font-size:15px}
+.wk .rdl{display:block;line-height:1.45}.wk .rdl small{color:var(--mute);font-size:11px}.wk .rdl.hotx{font-weight:700}.wk tr.grp td{font-weight:700;background:var(--soft);position:static}.wk tr.grp td:first-child{background:var(--soft);padding-left:8px}.wk tr.sub td:first-child{padding-left:14px}
+.ilog{border-top:1px solid var(--grey);margin-bottom:6px}.ile{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--grey)}.ile small{color:var(--mute);font-variant-numeric:tabular-nums;flex:none}.ile b{flex:1}
 .rl:not(.open) .ed{display:none}
 .blank{height:58px;border-bottom:1.5px solid var(--rule)}
 .focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -233,6 +241,58 @@ dl.kvl dt{color:var(--mute);font-size:14px;padding-top:15px}dl.kvl dd{font-weigh
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-size:14px;z-index:60;max-width:90vw;font-weight:600}
 .toast[hidden]{display:none}
 .warn{border:1.5px solid var(--rule);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:16px;display:flex;gap:10px;align-items:flex-start}
+/* notebook v2: inputs in pen blue, results highlighted */
+input,select,textarea{background:var(--field);color:var(--pen);font-weight:600}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--pen) 45%,transparent);font-weight:500}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--pen) 50%),linear-gradient(135deg,var(--pen) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.opt{border-color:color-mix(in srgb,var(--pen) 40%,transparent);color:var(--pen)}
+.opt[aria-pressed=true]{background:var(--pen);color:var(--paper);border-color:var(--pen)}
+.ruled{border-top:2px solid var(--rule)}
+.rl{border-bottom:1px solid var(--line);padding:2px 0 10px}
+.rh{min-height:54px}.rh .lab{font-size:17px;font-weight:700}.rh .ii{color:var(--pen)}
+.ed{padding:2px 0 10px}
+.res{background:var(--hl);color:var(--hlink);border-radius:4px 14px 6px 12px;padding:9px 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-variant-numeric:tabular-nums}
+.res.none{background:none;padding:2px 2px;color:var(--grey)}.res.none .rk{color:var(--grey)}
+.res .rk{font-size:13px;font-weight:700;opacity:.75;flex:none}
+.res .bigv{font-family:var(--wide);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:21px;line-height:1.15}
+.res .sub{font-size:14px;font-weight:600;opacity:.85}
+.res .hot,.res .bigv.hot{color:var(--red)}
+.res .rlist{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}
+.res .rv{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--paper) 55%,transparent);border-radius:999px;padding:2px 2px 2px 11px;font-size:15px}
+.res .rv small{font-size:12px;opacity:.7}.res .rv b{font-weight:800}.res .rv.hot{color:var(--red)}
+.res .rv button{border:0;background:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:inherit;opacity:.6}.res .rv button svg{width:13px;height:13px}
+.res .irows{flex:1 1 100%}.res .irow{border-color:color-mix(in srgb,var(--hlink) 18%,transparent)}.res .irow b{font-size:17px}
+.efoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.efoot .note{margin:0}
+.txt.sm{min-height:36px;font-size:13px;padding:0 6px;color:var(--pen);white-space:nowrap;flex:none}.efoot .note{flex:1}
+.stbox{display:grid;gap:8px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin:12px 0}
+.stats-wrap{border-top:0!important;margin-top:8px}
+.st{font-size:17px;padding-bottom:10px;border-bottom:1.5px solid var(--rule)}.st .ii{color:var(--pen)}
+.st small{font-size:12px;text-align:right}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:12px 0 0;height:180px}
+.chart .gl{stroke:var(--line)}.chart .ln{stroke:var(--pen);stroke-width:2.2}.chart .dt{stroke:var(--pen)}
+.kv{border-top:0;gap:8px;margin-top:10px}
+.kv div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.kv b{font-family:var(--wide);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:18px;white-space:normal}
+.kv small{font-size:12px}
+.br .tr i{background:var(--pen)}
+.ilist{margin-top:10px}.ild{border-color:var(--line)}
+.tile{border:1.5px solid var(--line)}
+.top-in{grid-template-columns:48px minmax(0,1fr) 48px}
+/* refined: underline inputs, quiet results with marker underline on the number */
+input,select{background-color:transparent;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--pen) 40%,transparent);border-radius:0;padding-left:2px}
+input:focus,select:focus{outline:none;border-bottom-color:var(--pen)}
+textarea{background:transparent;border:1.5px solid var(--line);border-radius:8px;color:var(--ink);font-weight:500}
+.add input[type=time]{flex:0 0 92px}
+.res{background:var(--tint);color:var(--ink);border-radius:10px;padding:10px 14px}
+.res .rk{opacity:1;color:var(--mute);font-weight:600}
+.res .bigv{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--hl) 70%,transparent) 58%,color-mix(in srgb,var(--hl) 70%,transparent) 92%,transparent 92%);padding:0 3px}
+.res .rv{background:var(--paper);border:1px solid var(--line)}
+.res .rv b{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--hl) 60%,transparent) 60%,color-mix(in srgb,var(--hl) 60%,transparent) 92%,transparent 92%)}
+.res .rv.hot b,.res .bigv.hot{background:none}
+.res .irow{border-color:var(--line)}.res .irow b{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--hl) 60%,transparent) 60%,color-mix(in srgb,var(--hl) 60%,transparent) 92%,transparent 92%);padding:0 2px}
+.res.none{background:none}
+.opt{border-color:var(--line);color:var(--ink)}
 @media(max-width:600px){
  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
  .side{font-size:11px;top:18px}
@@ -250,7 +310,7 @@ dl.kvl dt{color:var(--mute);font-size:14px;padding-top:15px}dl.kvl dd{font-weigh
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span aria-hidden="true"></span>
   <button class="who" data-act="members" aria-label="가족 선택"><span id="whoName">가족 건강수첩</span><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-7 9Z"/></svg></button>
   <button class="more" data-act="menu" aria-label="메뉴"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="10" width="5" height="4"/><rect x="9.5" y="10" width="5" height="4"/><rect x="17" y="10" width="5" height="4"/></svg></button>
 </div></header>
@@ -324,30 +384,29 @@ const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IP[n]||IP.c
 const ICONS=['heart','pulse','thermo','drop','lung','tube','utensils','pill','moon','smile','toilet','wave','bandage','zap','scale','sugar','walk','note','clip','star'];
 
 /* ---------- check items ---------- */
-const TYPES={num:'숫자 (여러 번 기록)',bp:'혈압',checks:'체크 (여러 개 선택)',select:'선택 (하나만)',scale:'점수 1~5',text:'메모'};
-const AGG={sum:'하루 합계',avg:'하루 평균',max:'하루 최고'};
+const TYPES={intake:'먹은 것 (종류 고르고 양 기록)',count:'횟수 (하루 총 횟수만)',times:'정해진 때 체크 + 추가 횟수',stool:'배변 (횟수·상태·메모)',sleep:'수면 (몇 시~몇 시)',num:'숫자 (여러 번 기록)',bp:'혈압',checks:'체크 (여러 개 선택)',select:'선택 (하나만)',scale:'점수 1~5',text:'메모'};
+const AGG={sum:'하루 합계',avg:'시간별 기록 (측정값 그대로)',max:'시간별 기록 (최고값 강조)'};
 const LIB={
  bp:{k:'bp',l:'혈압',t:'bp',u:'mmHg',lo:90,hi:140,dhi:90,ic:'heart'},
  pulse:{k:'pulse',l:'맥박',t:'num',u:'회/분',agg:'avg',lo:60,hi:100,ic:'pulse'},
  temp:{k:'temp',l:'체온',t:'num',u:'℃',agg:'avg',lo:35.5,hi:37.5,ic:'thermo'},
  spo2:{k:'spo2',l:'산소포화도',t:'num',u:'%',agg:'avg',lo:95,ic:'lung'},
- water:{k:'water',l:'물 섭취량',t:'num',u:'ml',agg:'sum',ic:'drop'},
- tube:{k:'tube',l:'경관식 (콧줄)',t:'num',u:'ml',agg:'sum',ic:'tube'},
- oral:{k:'oral',l:'경구식',t:'num',u:'ml',agg:'sum',ic:'utensils'},
- yogurt:{k:'yogurt',l:'요플레',t:'num',u:'개',agg:'sum',ic:'utensils'},
- neb:{k:'neb',l:'네블라이저',t:'num',u:'회',agg:'sum',ic:'lung'},
+ water:{k:'water',l:'경관식 물 섭취량',t:'num',u:'ml',agg:'sum',ic:'drop'},
+ tube:{k:'tube',l:'경관식 (콧줄)',t:'num',u:'ml',agg:'sum',sv:[200,250,300,350,400,450,500,550,600],ic:'tube'},
+ oral:{k:'oral',l:'경구식',t:'intake',ic:'utensils'},
+ neb:{k:'neb',l:'네블라이저',t:'times',u:'회',o:['아침','점심','저녁','자기 전'],ic:'lung'},
  brush:{k:'brush',l:'양치',t:'checks',o:['아침','점심','저녁','자기 전'],ic:'smile'},
  meal:{k:'meal',l:'식사',t:'checks',o:['아침','점심','저녁','간식'],ic:'utensils'},
  med:{k:'med',l:'약 복용',t:'checks',src:'meds',o:['아침','점심','저녁','자기 전'],ic:'pill'},
- urine:{k:'urine',l:'소변',t:'num',u:'회',agg:'sum',ic:'toilet'},
- stool:{k:'stool',l:'배변',t:'select',o:['없음','정상','묽음','설사','딱딱함'],ic:'toilet'},
+ urine:{k:'urine',l:'소변',t:'count',u:'회',ic:'toilet'},
+ stool:{k:'stool',l:'배변',t:'stool',u:'회',o:['보통','묽음','설사','딱딱함'],ic:'toilet'},
  vomit:{k:'vomit',l:'구토·역류',t:'select',o:['없음','조금','많음'],ic:'wave'},
  sputum:{k:'sputum',l:'가래·기침',t:'select',o:['없음','조금','많음'],ic:'lung'},
  tubecare:{k:'tubecare',l:'콧줄 관리',t:'checks',o:['위치 확인','세척','교체'],ic:'tube'},
  skin:{k:'skin',l:'피부·욕창',t:'select',o:['이상 없음','붉어짐','상처','악화'],ic:'bandage'},
  pain:{k:'pain',l:'통증 (0~10)',t:'num',u:'점',agg:'max',hi:4,ic:'zap'},
  cond:{k:'cond',l:'컨디션',t:'scale',ic:'smile'},
- sleep:{k:'sleep',l:'수면',t:'num',u:'시간',agg:'sum',ic:'moon'},
+ sleep:{k:'sleep',l:'수면',t:'sleep',u:'시간',ic:'moon'},
  weight:{k:'weight',l:'체중',t:'num',u:'kg',agg:'avg',ic:'scale'},
  gluF:{k:'gluF',l:'공복 혈당',t:'num',u:'mg/dL',agg:'avg',lo:70,hi:130,ic:'sugar'},
  gluP:{k:'gluP',l:'식후 2시간 혈당',t:'num',u:'mg/dL',agg:'avg',lo:70,hi:180,ic:'sugar'},
@@ -355,7 +414,7 @@ const LIB={
  memo:{k:'memo',l:'특이사항',t:'text',ic:'note'}
 };
 const PRESETS={
- care:{l:'아버지 기본 (집중 관리·콧줄)',pin:['bp','temp','tube','med'],k:['bp','pulse','temp','spo2','water','tube','oral','yogurt','meal','med','urine','stool','vomit','sputum','neb','tubecare','brush','skin','pain','cond','sleep','memo']},
+ care:{l:'아버지 기본 (집중 관리·콧줄)',pin:['bp','temp','tube','med'],k:['bp','pulse','temp','spo2','water','tube','oral','meal','med','urine','stool','vomit','sputum','neb','tubecare','brush','skin','pain','cond','sleep','memo']},
  chronic:{l:'만성질환 (혈압·당뇨·고지혈증)',pin:['bp','gluF','gluP','med'],k:['bp','gluF','gluP','weight','med','meal','walk','cond','sleep','memo']},
  basic:{l:'기본',k:['bp','temp','weight','med','cond','sleep','memo']},
  none:{l:'빈 목록 (직접 추가)',k:[]}
@@ -374,9 +433,82 @@ const nm=m=>(m&&m.name)||'이름 없음';
 DB.members.forEach(m=>(m.items||[]).forEach(it=>{if(it.k==='med'&&it.t==='checks'&&it.src===undefined)it.src='meds'}));
 if(!DB.mig2){DB.members.forEach(m=>{const its=m.items||[];its.forEach(it=>{if(it.k==='oral'&&it.l==='입으로 드신 양')it.l='경구식'});
   if(!its.some(it=>it.k==='tube'||it.k==='oral'))return;
-  [['yogurt','oral'],['neb','sputum'],['brush','tubecare']].forEach(([k,after])=>{if(its.some(it=>it.k===k))return;const i=its.findIndex(it=>it.k===after);const o=clone(LIB[k]);if(i>=0)its.splice(i+1,0,o);else its.push(o)});m.items=its});DB.mig2=true;try{localStorage.setItem('family_health_v1',JSON.stringify(DB))}catch(e){}}
-function svOf(it){if(Array.isArray(it.sv)&&it.sv.length)return it.sv;const u=it.u||'',rg=(a,b,st)=>{const o=[];for(let x=a;x<=b;x+=st)o.push(x);return o};
-  if(u==='ml')return rg(50,500,50);if(u==='개'||u==='회'||u==='알'||u==='봉')return rg(1,10,1);if(u==='분')return rg(10,120,10);if(u==='시간')return rg(1,12,1);if(u==='점')return rg(0,10,1);return null}
+  [['neb','sputum'],['brush','tubecare']].forEach(([k,after])=>{if(its.some(it=>it.k===k))return;const i=its.findIndex(it=>it.k===after);const o=clone(LIB[k]);if(i>=0)its.splice(i+1,0,o);else its.push(o)});m.items=its});DB.mig2=true;try{localStorage.setItem('family_health_v1',JSON.stringify(DB))}catch(e){}}
+if(!DB.mig3){DB.members.forEach(m=>{const its=m.items||[],o=its.find(it=>it.k==='oral'),y=its.find(it=>it.k==='yogurt');const dd=DB.daily[m.id]||{};
+  if(o&&o.t==='num'){o.t='intake';delete o.u;delete o.agg;delete o.sv;Object.values(dd).forEach(doc=>{const v=doc&&doc.v;if(v&&Array.isArray(v.oral))v.oral=v.oral.map(r=>r&&r.f?r:{t:r.t,f:'기타',x:'(이전 기록)',a:r.v+'ml'})})}
+  if(y){Object.values(dd).forEach(doc=>{const v=doc&&doc.v;if(v&&Array.isArray(v.yogurt)){if(o){v.oral=(Array.isArray(v.oral)?v.oral:[]).concat(v.yogurt.map(r=>({t:r.t,f:'요플레',v:r.v,u:'개'}))).sort((a,b)=>String(a.t).localeCompare(String(b.t)));delete v.yogurt}}});if(o)m.items=its.filter(it=>it.k!=='yogurt')}});DB.mig3=true;try{localStorage.setItem('family_health_v1',JSON.stringify(DB))}catch(e){}}
+const FOODS=[{n:'물',u:'ml'},{n:'주스',u:'ml'},{n:'요플레(작은 것)',u:'개'},{n:'요플레(큰 것)',u:'개'},{n:'젤리',u:'개'},{n:'죽',u:'그릇'},{n:'기타',u:''}];
+const UNITS=['ml','개','그릇','공기','컵','숟가락','g',''];const unitL=u=>u===''?'직접 적기':u;
+const foodsOf=it=>Array.isArray(it.foods)&&it.foods.length?it.foods:FOODS;
+const iobj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+function intakeSum(val,it){const o=iobj(val),fs=it?foodsOf(it):[],seen=new Set(),out=[];
+  const one=(n,u)=>{const x=o[n];if(x===''||x==null)return;seen.add(n);out.push(typeof x==='string'?(n==='기타'?x:n+' '+x):n+' '+x+(u||''))};
+  fs.forEach(fd=>one(fd.n,fd.u));Object.keys(o).forEach(n=>{if(!seen.has(n))one(n,'')});return out.join(' · ')}
+if(!DB.mig4){Object.values(DB.daily).forEach(dd=>Object.values(dd||{}).forEach(doc=>{const v=doc&&doc.v;if(!v||!Array.isArray(v.oral))return;const o={},etc=[];
+  v.oral.forEach(r=>{if(!r)return;if(r.f==='기타'||r.v==null){const t=[r.x,r.a].filter(Boolean).join(' ');if(t)etc.push(t);return}o[r.f]=r1((o[r.f]||0)+(+r.v))});if(etc.length)o['기타']=etc.join(', ');v.oral=o}));DB.mig4=true;try{localStorage.setItem('family_health_v1',JSON.stringify(DB))}catch(e){}}
+function intakeRows(val,it){const o=iobj(val),fs=foodsOf(it),seen=new Set(),out=[];const one=(n,u)=>{const x=o[n];if(x===''||x==null)return;seen.add(n);out.push(`<div class="irow"><span>${esc(n)}</span><b>${esc(typeof x==='number'?x+(u||''):x)}</b></div>`)};
+  fs.forEach(fd=>one(fd.n,fd.u));Object.keys(o).forEach(n=>{if(!seen.has(n))one(n,'')});return out.join('')}
+function intakeKeys(it,vs){const fs=foodsOf(it),ks=fs.map(f=>[f.n,f.u]);vs.forEach(v=>Object.keys(iobj(v)).forEach(n=>{if(!ks.some(k=>k[0]===n))ks.push([n,''])}));return ks.filter(([n])=>vs.some(v=>{const x=iobj(v)[n];return x!==''&&x!=null}))}
+const rgf=(a,b,st)=>{const o=[];for(let i=Math.round(a/st);i<=Math.round(b/st);i++)o.push(+(i*st).toFixed(2));return o};
+function svOf(it){if(Array.isArray(it.sv)&&it.sv.length)return it.sv;const u=it.u||'';
+  if(it.t==='count')return rgf(0,20,1);if(it.t==='stool')return rgf(0,10,1);if(it.t==='times')return rgf(1,6,1);
+  if(u==='ml')return rgf(10,500,10).concat(rgf(600,2000,100));if(u==='그릇'||u==='공기'||u==='컵')return rgf(0.25,3,0.25);if(u==='숟가락')return rgf(1,20,1);if(u==='g')return rgf(10,500,10);if(u==='개'||u==='회'||u==='알'||u==='봉')return rgf(1,10,1);if(u==='분')return rgf(10,120,10);if(u==='시간')return rgf(1,12,1);if(u==='점')return rgf(0,10,1);return null}
+if(!DB.mig5){DB.members.forEach(m=>{const its=m.items||[],dd=DB.daily[m.id]||{};
+  const each=(k,f)=>Object.values(dd).forEach(doc=>{const v=doc&&doc.v;if(v&&v[k]!==undefined&&v[k]!==null)v[k]=f(v[k])});
+  const tot=v=>Array.isArray(v)?v.reduce((a,r)=>a+(+(r&&r.v)||0),0):v;
+  its.forEach(it=>{
+    if(it.k==='water'&&it.l==='물 섭취량')it.l='경관식 물 섭취량';
+    if(it.k==='tube'&&!it.sv)it.sv=[200,250,300,350,400,450,500,550,600];
+    if(it.k==='urine'&&it.t==='num'){it.t='count';it.u='회';delete it.agg;each('urine',tot)}
+    if(it.k==='neb'&&it.t==='num'){it.t='times';it.u='회';it.o=['아침','점심','저녁','자기 전'];delete it.agg;each('neb',v=>Array.isArray(v)?{c:[],x:tot(v)}:v)}
+    if(it.k==='stool'&&it.t==='select'){it.t='stool';it.u='회';it.o=['보통','묽음','설사','딱딱함'];each('stool',v=>typeof v==='string'?(v==='없음'?{n:0,s:[],m:''}:{n:1,s:[v==='정상'?'보통':v],m:''}):v)}
+    if(it.k==='sleep'&&it.t==='num'){it.t='sleep';it.u='시간';delete it.agg;each('sleep',v=>Array.isArray(v)?[{h:tot(v)}]:v)}
+  });m.items=its});DB.mig5=true;try{localStorage.setItem('family_health_v1',JSON.stringify(DB))}catch(e){}}
+const durM=(a,b)=>((tmin(b)-tmin(a))%1440+1440)%1440;
+const hm=mi=>{mi=Math.round(mi);const h=Math.floor(mi/60),x=mi%60;return (h?h+'시간':'')+(x?(h?' ':'')+x+'분':'')||'0분'};
+function sleepMin(val){if(!Array.isArray(val)||!val.length)return null;return val.reduce((s,p)=>s+(p&&p.h!=null?(+p.h||0)*60:durM(p.a,p.b)),0)}
+const slTxt=p=>p&&p.h!=null?'(이전 기록) '+p.h+'시간':p.a+'~'+p.b+' ('+hm(durM(p.a,p.b))+')';
+function dayTxt(it,v){if(!has(it,v))return '-';const o=iobj(v);
+  if(it.t==='stool')return (+o.n||0)+'회'+(o.s&&o.s.length?' '+o.s.join('·'):'')+(o.m?' ('+o.m+')':'');
+  if(it.t==='sleep')return '총 '+hm(sleepMin(v))+' · '+v.map(slTxt).join(', ');
+  if(it.t==='times')return ((o.c||[]).length+(+o.x||0))+'회'+((o.c||[]).length?' ('+o.c.join('·')+(+o.x?' +'+o.x:'')+')':'');
+  if(it.t==='count')return v+(it.u||'');return ''}
+const SPEC=['count','times','stool','sleep'];
+function selCtl(attrs,cur,sv,u,ph){const has0=cur!==''&&cur!=null;const opts=!has0||sv.includes(+cur)?sv:[+cur,...sv].sort((a,b)=>a-b);
+  return `<select ${attrs}><option value="">${esc(ph)}</option>${opts.map(x=>`<option value="${x}" ${has0&&+cur===x?'selected':''}>${x}${u?' '+esc(u):''}</option>`).join('')}<option value="x">직접 입력</option></select><input ${attrs} data-direct="1" inputmode="decimal" placeholder="${esc(u||'숫자')}" hidden style="flex:0 0 30%">`}
+const optBtn=k=>`<button class="txt sm noprint" data-optk="${k}">${ic('edit')}선택값 편집</button>`;
+function resHtml(it,val){
+  const k=esc(it.k),box=(h,c)=>`<div class="res ${c||''}">${h}</div>`;
+  if(it.t==='text')return '';
+  if(!has(it,val))return box('<span class="rk">아직 기록 전</span>','none');
+  const del=(i)=>`<button class="noprint" data-del="${k}" data-i="${i}" aria-label="지우기">${ic('x')}</button>`;
+  if(isSer(it)){const rs=rdgs(it,val);if(!rs.length)return box('<span class="rk">아직 기록 전</span>','none');
+    return box(`<span class="rk">측정 ${rs.length}회 · 잰 시간 순서</span><div class="rlist">${rs.map(r=>`<span class="rv ${rdHot(it,r)?'hot':''}"><small>${esc(r.t)}</small><b>${esc(rdTxt(it,r))}</b>${del(val.indexOf(r))}</span>`).join('')}</div>`)}
+  if(it.t==='num'){const a=agg(it,val);const rs=Array.isArray(val)?val:[];
+    return box(`<span class="rk">하루 합계</span><span class="bigv ${a&&a.hot?'hot':''}">${a?esc(a.v):'-'}${it.u?' '+esc(it.u):''}</span><span class="sub">${rs.length}번</span><div class="rlist">${rs.map((r,i)=>`<span class="rv"><small>${esc(r.t)}</small><b>${esc(r.v)}</b>${del(i)}</span>`).join('')}</div>`)}
+  if(it.t==='intake')return box(`<span class="rk">하루 합계</span><div class="irows">${intakeRows(val,it)}</div>`);
+  if(it.t==='checks')return box(`<span class="rk">체크 ${val.length}/${optsOf(it).length}</span><span class="sub">${esc(val.join(' · '))}</span>`);
+  if(it.t==='select')return box(`<span class="rk">상태</span><span class="bigv" style="font-family:var(--sans);font-size:18px">${esc(val)}</span>`);
+  if(it.t==='scale')return box(`<span class="rk">컨디션</span><span class="bigv ${val<=2?'hot':''}" style="font-family:var(--sans);font-size:18px">${val} · ${SCALE[val-1]}</span>`);
+  if(it.t==='count')return box(`<span class="rk">하루 총</span><span class="bigv">${esc(val)}${esc(it.u||'')}</span>`);
+  if(it.t==='times'){const o=iobj(val),c=Array.isArray(o.c)?o.c:[],x=+o.x||0;return box(`<span class="rk">하루 총</span><span class="bigv">${c.length+x}회</span><span class="sub">${esc(c.join(' · '))}${x?(c.length?' + ':'')+'추가 '+x+'회':''}</span>`)}
+  if(it.t==='stool'){const o=iobj(val);return box(`<span class="rk">하루 총</span><span class="bigv">${+o.n||0}회</span><span class="sub">${esc((o.s||[]).join(' · '))}</span>${o.m?`<span class="sub" style="flex:1 1 100%">메모 · ${esc(o.m)}</span>`:''}`)}
+  if(it.t==='sleep')return box(`<span class="rk">총 수면</span><span class="bigv">${esc(hm(sleepMin(val)))}</span><div class="rlist">${val.map((p,i)=>`<span class="rv"><b>${esc(slTxt(p))}</b>${del(i)}</span>`).join('')}</div>`);
+  return '';
+}
+function optsSheet(k){const m=member(),idx=items(m).findIndex(x=>x.k===k);if(idx<0)return;const it=items(m)[idx];
+  const numMode=['num','count','stool','times'].includes(it.t)&&!(it.t==='stool'&&S.optWhich==='o')&&!(it.t==='times'&&S.optWhich==='o');
+  let list=numMode?[...(svOf(it)||[])]:[...(it.o||[])];
+  const draw=()=>{$('#oplist').innerHTML=list.map((x,i)=>`<span class="rd"><b>${esc(x)}${numMode&&it.u&&it.t!=='times'?' '+esc(it.u):''}</b><button type="button" data-rmo="${i}" aria-label="빼기">${ic('x')}</button></span>`).join('')||'<p class="muted">선택값이 없어요</p>'};
+  openSheet(`<h3>${esc(it.l)} · ${numMode?'고를 수 있는 숫자':'고를 수 있는 항목'}</h3><p class="muted" style="margin-top:-6px">목록에 없는 숫자는 '직접 입력'으로도 넣을 수 있어요.</p><div class="reads" id="oplist"></div>
+   <form class="add" id="opadd"><input name="v" ${numMode?'inputmode="decimal"':''} placeholder="${numMode?'숫자 (예: 250)':'예) 혈변'}" aria-label="추가할 값"><button class="btn k icon" aria-label="추가">${ic('plus')}</button></form>
+   <div class="acts"><button type="button" class="btn left" id="opreset">기본값으로</button><button type="button" class="btn" data-act="close">취소</button><button type="button" class="btn k" id="opsave">저장</button></div>`);
+  draw();
+  $('#oplist').onclick=e=>{const b=e.target.closest('[data-rmo]');if(!b)return;list.splice(+b.dataset.rmo,1);draw()};
+  $('#opadd').onsubmit=e=>{e.preventDefault();const raw=e.target.v.value.trim();if(!raw)return;if(numMode){const x=num(raw.replace(',','.'));if(x==null){toast('숫자를 입력해 주세요');return}if(!list.includes(x))list.push(x);list.sort((a,b)=>a-b)}else if(!list.includes(raw))list.push(raw);e.target.v.value='';draw()};
+  $('#opreset').onclick=()=>{const base=LIB[it.k]||{};list=numMode?[...(svOf(Object.assign({},it,{sv:base.sv}))||[])]:[...(base.o||it.o||[])];draw()};
+  $('#opsave').onclick=()=>{if(!list.length){toast('하나 이상 넣어 주세요');return}const n=[...items(m)];const ni=Object.assign({},n[idx]);if(numMode)ni.sv=list;else ni.o=list;n[idx]=ni;saveMember({items:n});closeSheet();toast('선택값을 저장했어요')};
+}
 function medOpts(m){const out=[];(Array.isArray(m&&m.meds)?m.meds:[]).forEach(r=>{if(!r||!r.a)return;const ts=String(r.c||'').split(/[,·\/]|\s및\s/).map(s=>s.trim()).filter(Boolean);if(!ts.length)out.push(r.a);else ts.forEach(t=>out.push(r.a+' · '+t))});return out}
 const chkTxt=(it,v)=>{const o=optsOf(it);return v.every(x=>o.includes(x))?v.length+'/'+o.length:v.join('·')};
 const optsOf=it=>{if(it.t==='checks'&&it.src==='meds'){const o=medOpts(member());if(o.length)return o}return it.o||[]};
@@ -402,26 +534,37 @@ function toast(t,undo){const e=$('#toast');e.innerHTML='';const s=document.creat
   e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{e.hidden=true;if(undo)undoSnap=null},undo?6000:2600)}
 
 /* ---------- values ---------- */
-function has(it,val){if(val==null)return false;if(Array.isArray(val))return val.length>0;if(typeof val==='string')return val.trim()!=='';return true}
+function has(it,val){if(val==null)return false;if(typeof val==='object'&&!Array.isArray(val))return Object.values(val).some(x=>x!==''&&x!=null);if(Array.isArray(val))return val.length>0;if(typeof val==='string')return val.trim()!=='';return true}
 function bad(it,x){return x!=null&&((num(it.lo)!=null&&x<+it.lo)||(num(it.hi)!=null&&x>+it.hi))}
 function badBp(it,r){return bad(it,+r.s)||(num(it.dhi)!=null&&+r.d>+it.dhi)}
+const isSer=it=>it.t==='bp'||(it.t==='num'&&(it.agg||'sum')!=='sum');
+const rdgs=(it,val)=>Array.isArray(val)?(it.t==='bp'?val.filter(r=>r&&num(r.s)!=null&&num(r.d)!=null):val.filter(r=>r&&num(r.v)!=null)).slice().sort((a,b)=>String(a.t).localeCompare(String(b.t))):[];
+const rdTxt=(it,r)=>it.t==='bp'?r.s+'/'+r.d:String(r.v);
+const rdHot=(it,r)=>it.t==='bp'?badBp(it,r):bad(it,+r.v);
+const tmin=t=>{const[h,mi]=String(t||'0:0').split(':').map(Number);return (h||0)*60+(mi||0)};
 function agg(it,val){
   if(!has(it,val))return null;
-  if(it.t==='bp'){const rs=val.filter(r=>num(r.s)!=null&&num(r.d)!=null);if(!rs.length)return null;return{s:Math.round(avg(rs.map(r=>+r.s))),d:Math.round(avg(rs.map(r=>+r.d))),mx:Math.max(...rs.map(r=>+r.s)),n:rs.length,hot:rs.some(r=>badBp(it,r))}}
-  if(it.t==='num'){const xs=val.map(r=>num(r.v)).filter(x=>x!=null);if(!xs.length)return null;const a=it.agg||'sum';const v=a==='sum'?xs.reduce((p,c)=>p+c,0):a==='max'?Math.max(...xs):avg(xs);
-    return{v:r1(v),mx:Math.max(...xs),n:xs.length,hot:a==='sum'?bad(it,v):xs.some(x=>bad(it,x))}}
+  if(it.t==='bp'){const rs=rdgs(it,val);if(!rs.length)return null;const l=rs[rs.length-1],ss=rs.map(r=>+r.s);return{s:+l.s,d:+l.d,lt:l.t,mx:Math.max(...ss),mn:Math.min(...ss),n:rs.length,hot:rs.some(r=>badBp(it,r))}}
+  if(it.t==='num'){const rs=rdgs(it,val);if(!rs.length)return null;const xs=rs.map(r=>+r.v);
+    if(!isSer(it)){const v=xs.reduce((p,c)=>p+c,0);return{v:r1(v),mx:Math.max(...xs),mn:Math.min(...xs),n:xs.length,hot:bad(it,v)}}
+    return{v:xs[xs.length-1],lt:rs[rs.length-1].t,mx:Math.max(...xs),mn:Math.min(...xs),n:xs.length,hot:xs.some(x=>bad(it,x))}}
   if(it.t==='scale')return typeof val==='number'?{v:val,hot:val<=2}:null;
+  if(it.t==='count')return typeof val==='number'?{v:val}:null;
+  if(it.t==='times'){const o=iobj(val);return{v:(Array.isArray(o.c)?o.c.length:0)+(+o.x||0)}}
+  if(it.t==='stool'){const o=iobj(val);return{v:+o.n||0}}
+  if(it.t==='sleep'){const mi=sleepMin(val);return mi==null?null:{v:r1(mi/60)}}
   return null;
 }
 const SCALE=['매우 나쁨','나쁨','보통','좋음','매우 좋음'];
 function aggTxt(it,a,noUnit){if(!a)return '-';if(it.t==='bp')return a.s+'/'+a.d;if(it.t==='scale')return a.v+'/5';return a.v+(it.u&&!noUnit?' '+it.u:'')}
 function summary(it,val){
   const a=agg(it,val);
-  if(it.t==='bp'||it.t==='num')return a?{t:aggTxt(it,a)+(a.n>1?` · ${a.n}회`:''),hot:a.hot}:null;
+  if(it.t==='bp'||it.t==='num')return a?{t:isSer(it)?aggTxt(it,a)+' ('+a.lt+')'+(a.n>1?` · ${a.n}회`:''):aggTxt(it,a)+(a.n>1?` · ${a.n}번 합계`:''),hot:a.hot}:null;
   if(it.t==='scale')return a?{t:SCALE[a.v-1],hot:a.hot}:null;
   if(it.t==='checks')return has(it,val)?{t:val.join('·')}:null;
   if(it.t==='select')return has(it,val)?{t:val}:null;
   if(it.t==='text')return has(it,val)?{t:val.split('\n')[0]}:null;
+  if(it.t==='intake')return has(it,val)?{t:Object.keys(iobj(val)).filter(n=>iobj(val)[n]!==''&&iobj(val)[n]!=null).length+'가지 기록'}:null;
   return null;
 }
 
@@ -432,16 +575,19 @@ function drawChart(f){
   const sp=charts.get(f);if(!sp)return;const svg=f.querySelector('svg');
   const W=f.clientWidth,H=f.clientHeight;if(W<20)return;
   const L=36,R=12,T=12,B=24,n=sp.days.length;
-  const all=sp.series.flatMap(s=>s.vals).filter(v=>v!=null);if(!all.length){svg.innerHTML='';return}
+  const all=sp.series.flatMap(s=>s.pts?s.pts.map(q=>q.v):s.vals).filter(v=>v!=null);if(!all.length){svg.innerHTML='';return}
   let lo=Math.min(...all),hi=Math.max(...all);(sp.refs||[]).forEach(r=>{lo=Math.min(lo,r);hi=Math.max(hi,r)});
   if(lo===hi){lo-=1;hi+=1}const span=hi-lo,pv=span*.14;lo-=pv;hi+=pv;
-  const x=i=>L+(n===1?(W-L-R)/2:i*(W-L-R)/(n-1)),y=v=>T+(hi-v)*(H-T-B)/(hi-lo),fn=t=>span<12?r1(t):Math.round(t);
+  const x=sp.cont?(i=>L+i*(W-L-R)/n):(i=>L+(n===1?(W-L-R)/2:i*(W-L-R)/(n-1))),y=v=>T+(hi-v)*(H-T-B)/(hi-lo),fn=t=>span<12?r1(t):Math.round(t);
   let g='';
   [lo+pv,(lo+hi)/2,hi-pv].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="gl"/><text x="${L-6}" y="${(y(t)+4).toFixed(1)}" text-anchor="end" class="tk">${fn(t)}</text>`});
   (sp.refs||[]).forEach(r=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(r).toFixed(1)}" y2="${y(r).toFixed(1)}" class="ref"/>`});
   const step=Math.max(1,Math.ceil(n/(W<520?4:7)));
-  sp.days.forEach((d,i)=>{if((n-1-i)%step===0)g+=`<text x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="${i===n-1&&n>1?'end':i===0?'start':'middle'}" class="tk">${md(d)}</text>`});
-  sp.series.forEach(s=>{let p='',on=false;s.vals.forEach((v,i)=>{if(v==null){on=false;return}p+=(on?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);on=true});
+  sp.days.forEach((d,i)=>{if((n-1-i)%step===0)g+=sp.cont?`<text x="${x(i+.5).toFixed(1)}" y="${H-6}" text-anchor="middle" class="tk">${md(d)}</text>`:`<text x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="${i===n-1&&n>1?'end':i===0?'start':'middle'}" class="tk">${md(d)}</text>`});
+  if(sp.cont&&n<=31)for(let i=1;i<n;i++)g+=`<line x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${T}" y2="${H-B}" class="gl"/>`;
+  sp.series.forEach(s=>{if(s.pts){let p='';s.pts.forEach((q,j)=>{p+=(j?'L':'M')+x(q.i).toFixed(1)+' '+y(q.v).toFixed(1)});g+=`<path d="${p}" class="ln ${s.cls||''}"/>`;const rr=s.pts.length>60?2:3.4;
+      s.pts.forEach(q=>{g+=`<circle cx="${x(q.i).toFixed(1)}" cy="${y(q.v).toFixed(1)}" r="${rr}" class="dt ${q.hot?'hot':(s.cls||'')}"/>`});return}
+    let p='',on=false;s.vals.forEach((v,i)=>{if(v==null){on=false;return}p+=(on?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);on=true});
     g+=`<path d="${p}" class="ln ${s.cls||''}"/>`;const rr=n>45?2:3.4;
     s.vals.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${rr}" class="dt ${s.hot&&s.hot[i]?'hot':(s.cls||'')}"/>`})});
   svg.innerHTML=g;
@@ -488,18 +634,20 @@ function backupDue(){const all=Object.values(DB.daily).flatMap(o=>Object.keys(o|
 function keyItems(m){const its=items(m).filter(it=>it.t!=='text');const pins=its.filter(it=>it.pin);return (pins.length?pins:its.filter(it=>it.t==='bp'||it.t==='num')).slice(0,4)}
 function tile(it,val){
   const a=agg(it,val);let b='—',s='',hot=false,no=true;
-  if(it.t==='bp'&&a){b=a.s+'/'+a.d;s='mmHg'+(a.n>1?' · 평균 '+a.n+'회':'');hot=a.hot;no=false}
-  else if(it.t==='num'&&a){b=String(a.v);s=(it.u||'')+' · '+AGG[it.agg||'sum'];hot=a.hot;no=false}
+  if(it.t==='bp'&&a){b=a.s+'/'+a.d;s='mmHg · '+a.lt+(a.n>1?' · '+a.n+'회':'');hot=a.hot;no=false}
+  else if(it.t==='num'&&a){b=String(a.v);s=(it.u||'')+' · '+(isSer(it)?a.lt+(a.n>1?' · '+a.n+'회':''):'하루 합계');hot=a.hot;no=false}
   else if(it.t==='scale'&&a){b=SCALE[a.v-1];hot=a.hot;no=false}
   else if(it.t==='checks'&&has(it,val)){b=chkTxt(it,val);s=val.join('·');no=false}
   else if(it.t==='select'&&has(it,val)){b=String(val);no=false}
+  else if(SPEC.includes(it.t)&&a){b=String(a.v);s=(it.u||'')+' · 하루 총';no=false}
+  else if(it.t==='intake'&&has(it,val)){b=Object.keys(iobj(val)).length+'가지';s=intakeSum(val,it);no=false}
   if(no)s='기록 전';
   return `<button class="tile ${hot?'hot':''} ${no?'no':''}" data-open="${esc(it.k)}" data-jump="1"><small>${ic(it.ic||'clip')}${esc(it.l)}</small><b class="${it.t==='bp'||it.t==='num'||it.t==='checks'?'wide':''}">${esc(b)}</b><span>${esc(s)}</span></button>`;
 }
 function vToday(m){
   const its=items(m),v=dayV(S.date),d=pd(S.date),isT=S.date===today();
   const done=its.filter(it=>has(it,v[it.k])).length,keys=keyItems(m);
-  const hot=its.filter(it=>{const a=agg(it,v[it.k]);return a&&a.hot&&it.t!=='scale'}).map(it=>it.l+' '+aggTxt(it,agg(it,v[it.k])));
+  const hot=its.filter(it=>{const a=agg(it,v[it.k]);return a&&a.hot&&it.t!=='scale'}).map(it=>isSer(it)?it.l+' '+rdgs(it,v[it.k]).filter(r=>rdHot(it,r)).map(r=>rdTxt(it,r)+' ('+r.t+')').join(', '):it.l+' 하루 '+aggTxt(it,agg(it,v[it.k])));
   const ask=!m.name?`<form class="namebox" id="nameForm"><label>누구의 기록인가요?<input name="name" required placeholder="이름 또는 호칭 (예: 아버지)"></label><button class="btn k">저장</button></form>`:'';
   const bk=backupDue(),hint=uiGet('swiped')?'':'<p class="swipehint noprint">좌우로 밀어도 날짜가 바뀌어요</p>';
   return ask+`<section class="dhead"><label class="dpk"><span class="wide dnum">${d.getMonth()+1}.${pad(d.getDate())}</span><span class="dsub">${wd(S.date)}요일<small>${isT?'오늘':d.getFullYear()+'년'}</small></span>${ic('cal')}<input type="date" id="dpick" value="${S.date}" max="${today()}" aria-label="날짜 선택"></label>
@@ -513,24 +661,39 @@ function vToday(m){
   <div class="foot"><span>${esc(nm(m))}</span><span class="muted">${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${wd(S.date)}요일</span></div>`;
 }
 function row(it,val){
-  const sm=summary(it,val),k=esc(it.k),open=!S.closed.has(it.k);
-  const inner=`<span class="ii">${ic(it.ic||'clip')}</span><span class="lab">${esc(it.l)}</span><span class="val ${sm?(sm.hot?'hot':''):'no'}">${sm?esc(sm.t):'—'}</span>`;
-  return `<div class="rl ${open?'open':''}" data-row="${k}"><button class="rh" data-fold="${k}" aria-expanded="${open}" aria-label="${esc(it.l)} ${open?'접기':'펼치기'}">${inner}<svg class="i chev" viewBox="0 0 24 24">${IP.down}</svg></button>
-   <div class="ed">${open?editor(it,val):''}</div></div>`;
+  const k=esc(it.k),open=!S.closed.has(it.k);
+  return `<div class="rl ${open?'open':''}" data-row="${k}"><button class="rh" data-fold="${k}" aria-expanded="${open}" aria-label="${esc(it.l)} ${open?'접기':'펼치기'}"><span class="ii">${ic(it.ic||'clip')}</span><span class="lab">${esc(it.l)}</span><svg class="i chev" viewBox="0 0 24 24">${IP.down}</svg></button>
+   <div class="ed">${open?editor(it,val):''}</div>${resHtml(it,val)}</div>`;
 }
 function editor(it,val){
   const k=esc(it.k);
   if(it.t==='bp'){const rs=Array.isArray(val)?val:[];
-    return `<div class="reads">${rs.map((r,i)=>`<span class="rd ${badBp(it,r)?'hot':''}"><small>${esc(r.t)}</small><b>${esc(r.s)}/${esc(r.d)}</b><button data-del="${k}" data-i="${i}" aria-label="삭제">${ic('x')}</button></span>`).join('')}</div>
-    <form class="add" data-k="${k}"><input type="time" name="t" value="${nowT()}" aria-label="시간"><input name="s" inputmode="numeric" placeholder="수축기" aria-label="수축기"><span class="sl">/</span><input name="d" inputmode="numeric" placeholder="이완기" aria-label="이완기"><button class="btn k icon" aria-label="추가">${ic('plus')}</button></form>`}
+    return `<form class="add" data-k="${k}"><input type="time" name="t" value="${nowT()}" aria-label="시간"><input name="s" inputmode="numeric" placeholder="수축기" aria-label="수축기"><span class="sl">/</span><input name="d" inputmode="numeric" placeholder="이완기" aria-label="이완기"><button class="btn k icon" aria-label="추가">${ic('plus')}</button></form><p class="note" style="margin-top:8px">잴 때마다 시간과 함께 추가하세요${it.lo!=null||it.hi!=null?' · 정상 수축기 '+(it.lo??'')+'~'+(it.hi??'')+(it.dhi!=null?', 이완기 ~'+it.dhi:''):''}</p>`}
+  if(it.t==='intake'){const o=iobj(val),fs=foodsOf(it);
+    const fr=fs.map(fd=>{const cur=o[fd.n],n=esc(fd.n);
+      if(!fd.u)return `<div class="frow"><span class="fn">${n}</span><input data-food="${k}" data-fn="${n}" value="${esc(cur??'')}" placeholder="무엇을 얼마나 (예: 과일 조금)"></div>`;
+      const sv=svOf(fd);if(!sv)return `<div class="frow"><span class="fn">${n}<small>${esc(fd.u)}</small></span><input data-food="${k}" data-fn="${n}" inputmode="decimal" value="${esc(cur??'')}" placeholder="${esc(fd.u)}"></div>`;
+      return `<div class="frow"><span class="fn">${n}<small>${esc(fd.u)}</small></span>${selCtl(`data-food="${k}" data-fn="${n}" aria-label="${n} 하루 양"`,cur,sv,fd.u,'안 드심')}</div>`}).join('');
+    const extra=Object.keys(o).filter(n=>!fs.some(f=>f.n===n)).map(n=>`<div class="frow"><span class="fn">${esc(n)}<small>예전 항목</small></span><input data-food="${k}" data-fn="${esc(n)}" value="${esc(o[n]??'')}" placeholder="비우면 지워져요"></div>`).join('');
+    return `<div class="add intake">${fr}${extra}</div>
+    <div class="efoot"><p class="note">하루 동안 드신 양을 고르면 바로 저장돼요.</p><button class="txt sm noprint" data-foods="${k}">${ic('edit')}음식·선택값 관리</button></div>`}
+  if(it.t==='count')return `<div class="frow"><span class="fn">하루 총</span>${selCtl(`data-set="${k}" data-f="cnt" aria-label="${esc(it.l)} 하루 총 횟수"`,typeof val==='number'?val:'',svOf(it),it.u,'횟수 선택')}</div><div class="efoot"><p class="note">오늘 총 몇 번인지만 고르세요.</p>${optBtn(k)}</div>`;
+  if(it.t==='times'){const o=iobj(val),c=Array.isArray(o.c)?o.c:[];
+    return `<div class="opts">${optsOf(it).map((x,i)=>`<button class="opt" data-tg="${k}" data-i="${i}" aria-pressed="${c.includes(x)}">${c.includes(x)?ic('check'):''}${esc(x)}</button>`).join('')}</div>
+    <div class="frow" style="margin-top:10px"><span class="fn">추가로<small>더 한 횟수</small></span>${selCtl(`data-set="${k}" data-f="x" aria-label="추가 횟수"`,+o.x||'',svOf(it),'회','추가 없음')}</div>
+    <div class="efoot"><p class="note">한 때를 누르고, 가래가 많아 더 했으면 추가 횟수를 고르세요.</p><button class="txt sm noprint" data-optk="${k}" data-ow="o">${ic('edit')}때 편집</button></div>`}
+  if(it.t==='stool'){const o=iobj(val),st=Array.isArray(o.s)?o.s:[];
+    return `<div class="frow"><span class="fn">횟수</span>${selCtl(`data-set="${k}" data-f="n" aria-label="배변 횟수"`,o.n??'',svOf(it),'회','횟수 선택')}</div>
+    <p class="muted" style="margin:10px 0 6px;font-size:14px;font-weight:600">상태 (여러 개 고를 수 있어요)</p><div class="opts">${optsOf(it).map((x,i)=>`<button class="opt" data-tg="${k}" data-i="${i}" aria-pressed="${st.includes(x)}">${st.includes(x)?ic('check'):''}${esc(x)}</button>`).join('')}</div>
+    <div class="frow" style="margin-top:10px"><span class="fn">메모</span><input data-set="${k}" data-f="m" value="${esc(o.m||'')}" placeholder="예) 양이 많음, 색이 검음"></div>
+    <div class="efoot"><span></span><button class="txt sm noprint" data-optk="${k}" data-ow="o">${ic('edit')}상태 편집</button></div>`}
+  if(it.t==='sleep')return `<form class="add" data-k="${k}" style="flex-wrap:wrap"><label class="frow" style="flex:1 1 100%"><span class="fn">잠든 시각</span><input type="time" name="a" value="22:00"></label><label class="frow" style="flex:1 1 100%"><span class="fn">깬 시각</span><input type="time" name="b" value="06:00"></label><button class="btn k" style="flex:1 1 100%">${ic('plus')}수면 시간 추가</button></form><p class="note" style="margin-top:8px">밤잠과 낮잠을 따로 추가하면 총 수면 시간을 계산해요.</p>`;
   if(it.t==='num'){const rs=Array.isArray(val)?val:[],ag=it.agg||'sum',qk=it.u==='ml'?[100,150,200,300]:(it.u==='회'?[1]:[]);
-    return `<div class="reads">${rs.map((r,i)=>`<span class="rd ${ag!=='sum'&&bad(it,num(r.v))?'hot':''}"><small>${esc(r.t)}</small><b>${esc(r.v)}</b><button data-del="${k}" data-i="${i}" aria-label="삭제">${ic('x')}</button></span>`).join('')}</div>
-    <form class="add" data-k="${k}"><input type="time" name="t" value="${nowT()}" aria-label="시간">${(()=>{const sv=svOf(it);return sv?`<select name="v" aria-label="값"><option value="">${esc(it.u||'값')} 선택</option>${sv.map(x=>`<option value="${esc(x)}">${esc(x)}${esc(it.u||'')}</option>`).join('')}<option value="x">직접 입력</option></select><input name="vx" inputmode="decimal" placeholder="${esc(it.u||'값')}" aria-label="직접 입력" hidden>`:`<input name="v" inputmode="decimal" placeholder="${esc(it.u||'값')}" aria-label="값">`})()}<button class="btn k icon" aria-label="추가">${ic('plus')}</button></form>
-    ${qk.length?`<div class="quick">${qk.map(q=>`<button class="btn sm" data-quick="${k}" data-q="${q}">+${q}${it.u==='회'?'회':''}</button>`).join('')}</div>`:''}
-    <p class="note" style="margin-top:8px">${AGG[ag]}로 계산해요${it.lo!=null||it.hi!=null?' · 정상 '+(it.lo??'')+'~'+(it.hi??''):''}</p>`}
+    return `<form class="add" data-k="${k}"><input type="time" name="t" value="${nowT()}" aria-label="시간">${(()=>{const sv=svOf(it);return sv?`<select name="v" aria-label="값"><option value="">${esc(it.u||'값')} 선택</option>${sv.map(x=>`<option value="${esc(x)}">${esc(x)}${esc(it.u||'')}</option>`).join('')}<option value="x">직접 입력</option></select><input name="vx" inputmode="decimal" placeholder="${esc(it.u||'값')}" aria-label="직접 입력" hidden>`:`<input name="v" inputmode="decimal" placeholder="${esc(it.u||'값')}" aria-label="값">`})()}<button class="btn k icon" aria-label="추가">${ic('plus')}</button></form>
+    <div class="efoot"><p class="note">${isSer(it)?'잴 때마다 시간과 함께 기록해요. 평균 내지 않고 측정값 그대로 보여요':'하루 합계로 계산해요'}${it.lo!=null||it.hi!=null?' · 정상 '+(it.lo??'')+'~'+(it.hi??''):''}</p>${svOf(it)?optBtn(k):''}</div>`}
   if(it.t==='scale')return `<div class="scale">${SCALE.map((s,i)=>`<button class="opt" data-scale="${k}" data-n="${i+1}" aria-pressed="${val===i+1}"><b>${i+1}</b>${s}</button>`).join('')}</div>`;
-  if(it.t==='checks'){const sel=Array.isArray(val)?val:[];return `<div class="opts">${optsOf(it).map((x,i)=>`<button class="opt" data-chk="${k}" data-i="${i}" aria-pressed="${sel.includes(x)}">${sel.includes(x)?ic('check'):''}${esc(x)}</button>`).join('')}</div>${it.src==='meds'?`<p class="note" style="margin-top:8px">${medOpts(member()).length?'건강정보의 복용 약 목록으로 체크해요.':'건강정보에 복용 약과 복용 시간(예: 아침, 저녁)을 적으면 약 이름으로 체크할 수 있어요.'}</p>`:''}`}
-  if(it.t==='select')return `<div class="opts">${optsOf(it).map((x,i)=>`<button class="opt" data-sel="${k}" data-i="${i}" aria-pressed="${val===x}">${esc(x)}</button>`).join('')}</div>`;
+  if(it.t==='checks'){const sel=Array.isArray(val)?val:[];return `<div class="opts">${optsOf(it).map((x,i)=>`<button class="opt" data-chk="${k}" data-i="${i}" aria-pressed="${sel.includes(x)}">${sel.includes(x)?ic('check'):''}${esc(x)}</button>`).join('')}</div>${it.src==='meds'?`<p class="note" style="margin-top:8px">${medOpts(member()).length?'건강정보의 복용 약 목록으로 체크해요.':'건강정보에 복용 약과 복용 시간(예: 아침, 저녁)을 적으면 약 이름으로 체크할 수 있어요.'}</p>`:`<div class="efoot"><span></span><button class="txt sm noprint" data-optk="${k}" data-ow="o">${ic('edit')}선택값 편집</button></div>`}`}
+  if(it.t==='select')return `<div class="opts">${optsOf(it).map((x,i)=>`<button class="opt" data-sel="${k}" data-i="${i}" aria-pressed="${val===x}">${esc(x)}</button>`).join('')}</div><div class="efoot"><span></span><button class="txt sm noprint" data-optk="${k}" data-ow="o">${ic('edit')}선택값 편집</button></div>`;
   return `<textarea data-text="${k}" placeholder="오늘 달라진 점, 의료진에게 전할 내용">${esc(typeof val==='string'?val:'')}</textarea><p class="note" style="margin-top:6px">입력을 마치면 자동으로 저장돼요.</p>`;
 }
 
@@ -539,28 +702,39 @@ function rangeDays(n){const o=[],t=today();for(let i=n-1;i>=0;i--)o.push(addD(t,
 function vStats(m){
   const its=items(m),days=rangeDays(S.range),rec=days.filter(d=>dayDoc(d)).length;
   let h=pageHead({l:'STATISTICS',r:S.range===7?'WEEKLY':S.range===30?'MONTHLY':'QUARTER',smallLab:'최근',big:String(S.range),cap:`일 중 <b>${rec}일</b> 기록했어요`,
-    extra:`<div class="daynav"><div class="seg" role="group" aria-label="기간">${[[7,'주간'],[30,'월간'],[90,'3개월']].map(([n,l])=>`<button data-range="${n}" aria-pressed="${S.range===n}">${l}</button>`).join('')}</div></div>`})+'<div class="ruled">';
+    extra:`<div class="daynav"><div class="seg" role="group" aria-label="기간">${[[7,'주간'],[30,'월간'],[90,'3개월']].map(([n,l])=>`<button data-range="${n}" aria-pressed="${S.range===n}">${l}</button>`).join('')}</div></div>`})+'<div class="ruled stats-wrap">';
   const memos=[];
   its.forEach(it=>{
     const vals=days.map(d=>((dayDoc(d)||{}).v||{})[it.k]);
     if(it.t==='text'){vals.forEach((v,i)=>{if(has(it,v))memos.push([days[i],v])});return}
     let body='',side='';
-    if(it.t==='bp'||it.t==='num'||it.t==='scale'){
+    if(isSer(it)){
+      const pts=[];days.forEach((d,di)=>rdgs(it,vals[di]).forEach(r=>pts.push({i:di+Math.min(tmin(r.t),1439)/1440,r})));
+      if(!pts.length)body='<p class="muted" style="margin:8px 0 0">이 기간에 기록이 없어요.</p>';
+      else{const refs=[];if(num(it.lo)!=null)refs.push(+it.lo);if(num(it.hi)!=null)refs.push(+it.hi);if(it.t==='bp'&&num(it.dhi)!=null)refs.push(+it.dhi);
+        const series=it.t==='bp'?[{pts:pts.map(q=>({i:q.i,v:+q.r.s,hot:badBp(it,q.r)}))},{pts:pts.map(q=>({i:q.i,v:+q.r.d})),cls:'b'}]:[{pts:pts.map(q=>({i:q.i,v:+q.r.v,hot:bad(it,+q.r.v)}))}];
+        specs.push({days,series,refs,cont:true});const hotN=pts.filter(q=>rdHot(it,q.r)).length;
+        const key=q=>it.t==='bp'?+q.r.s:+q.r.v,hiQ=pts.reduce((a,q)=>key(q)>key(a)?q:a),loQ=pts.reduce((a,q)=>key(q)<key(a)?q:a),wh=q=>md(days[Math.floor(q.i)])+' '+q.r.t;
+        const kv=[['최고 · '+wh(hiQ),rdTxt(it,hiQ.r)],['최저 · '+wh(loQ),rdTxt(it,loQ.r)],['측정',pts.length+'회'],['범위 밖',hotN+'회']];
+        body=`<div class="chart" data-c="${specs.length-1}"><svg role="img" aria-label="${esc(it.l)} 측정값 추이"></svg></div><div class="kv">${kv.map(([a,b])=>`<div><small>${esc(a)}</small><b class="${a==='범위 밖'&&hotN?'hotx':''}">${esc(b)}</b></div>`).join('')}</div>`;
+        side=it.t==='bp'?'점 하나가 측정 1회 · 검정 수축기, 회색 이완기':'점 하나가 측정 1회';}
+    }else if(it.t==='num'||it.t==='scale'||SPEC.includes(it.t)){
       const as=vals.map(v=>agg(it,v)),got=as.filter(Boolean);
       if(!got.length)body='<p class="muted" style="margin:8px 0 0">이 기간에 기록이 없어요.</p>';
-      else{
-        const refs=[];if(it.t!=='scale'){if(num(it.lo)!=null)refs.push(+it.lo);if(num(it.hi)!=null)refs.push(+it.hi);if(it.t==='bp'&&num(it.dhi)!=null)refs.push(+it.dhi)}
-        const series=it.t==='bp'?[{vals:as.map(a=>a?a.s:null),hot:as.map(a=>a&&a.hot)},{vals:as.map(a=>a?a.d:null),cls:'b'}]:[{vals:as.map(a=>a?a.v:null),hot:as.map(a=>a&&a.hot)}];
-        specs.push({days,series,refs});const hotN=got.filter(a=>a.hot).length;let kv;
-        if(it.t==='bp')kv=[['평균',Math.round(avg(got.map(a=>a.s)))+'/'+Math.round(avg(got.map(a=>a.d)))],['최고 수축기',Math.max(...got.map(a=>a.mx))],['기록',got.length+'일'],['범위 밖',hotN+'일']];
-        else{const xs=got.map(a=>a.v);kv=[[it.t==='scale'?'평균 점수':it.agg==='sum'?'하루 평균':'평균',r1(avg(xs))+(it.t==='scale'||!it.u?'':' '+it.u)],['최저',Math.min(...xs)],['최고',Math.max(...xs)],it.t==='scale'?['기록',got.length+'일']:['범위 밖',hotN+'일']]}
-        body=`<div class="chart" data-c="${specs.length-1}"><svg role="img" aria-label="${esc(it.l)} 추이"></svg></div><div class="kv">${kv.map(([a,b])=>`<div><small>${a}</small><b class="${a==='범위 밖'&&hotN?'hotx':''}">${esc(b)}</b></div>`).join('')}</div>`;
-        if(it.t==='bp')side='검정 수축기 · 회색 이완기';
-      }
+      else{const refs=[];if(it.t!=='scale'){if(num(it.lo)!=null)refs.push(+it.lo);if(num(it.hi)!=null)refs.push(+it.hi)}
+        specs.push({days,series:[{vals:as.map(a=>a?a.v:null),hot:as.map(a=>a&&a.hot)}],refs});const hotN=got.filter(a=>a.hot).length,xs=got.map(a=>a.v),u=it.t==='scale'||!it.u?'':' '+it.u;
+        const li=as.map((a,i)=>a?i:-1).filter(i=>i>=0).pop();
+        const kv=[['최근 · '+md(days[li]),xs[xs.length-1]+u],['최저',Math.min(...xs)+u],['최고',Math.max(...xs)+u],it.t==='scale'?['기록',got.length+'일']:['범위 밖',hotN+'일']];
+        body=`<div class="chart" data-c="${specs.length-1}"><svg role="img" aria-label="${esc(it.l)} 추이"></svg></div><div class="kv">${kv.map(([a,b])=>`<div><small>${esc(a)}</small><b class="${a==='범위 밖'&&hotN?'hotx':''}">${esc(b)}</b></div>`).join('')}</div>`;
+        side=it.t==='scale'?'하루 점수':it.t==='sleep'?'하루 총 수면 (시간)':SPEC.includes(it.t)?'하루 총 횟수':'하루 합계';}
     }else if(it.t==='checks'){
       const recd=vals.filter(v=>v!==undefined&&v!==null);
       body=recd.length?`<div class="bars">${optsOf(it).map(o=>{const c=recd.filter(v=>Array.isArray(v)&&v.includes(o)).length,p=Math.round(c/recd.length*100);return `<div class="br"><span>${esc(o)}</span><span class="tr"><i style="width:${p}%"></i></span><span>${p}%</span></div>`}).join('')}</div>`:'<p class="muted" style="margin:8px 0 0">이 기간에 기록이 없어요.</p>';
       if(recd.length)side=`기록한 ${recd.length}일 기준`;
+    }else if(it.t==='intake'){
+      const rd=days.map((d,i)=>[d,vals[i]]).filter(([,v])=>has(it,v)).reverse();
+      body=rd.length?`<div class="ilist">${rd.slice(0,31).map(([d,v])=>`<div class="ild"><b>${md(d)} <small>${wd(d)}</small></b><div>${intakeRows(v,it)}</div></div>`).join('')}</div>`:'<p class="muted" style="margin:8px 0 0">이 기간에 기록이 없어요.</p>';
+      if(rd.length)side=`하루 합계 · ${rd.length}일 기록`;
     }else if(it.t==='select'){
       const recd=vals.filter(v=>has(it,v));
       body=recd.length?`<div class="bars">${optsOf(it).map(o=>{const c=recd.filter(v=>v===o).length,p=Math.round(c/recd.length*100);return `<div class="br"><span>${esc(o)}</span><span class="tr"><i style="width:${p}%"></i></span><span>${c}일</span></div>`}).join('')}</div>`:'<p class="muted" style="margin:8px 0 0">이 기간에 기록이 없어요.</p>';
@@ -572,12 +746,15 @@ function vStats(m){
   return h+monthly(m);
 }
 function monthly(m){
-  const its=items(m).filter(it=>['bp','num','scale'].includes(it.t));if(!its.length)return '';
+  const its=items(m).filter(it=>['bp','num','scale',...SPEC].includes(it.t));if(!its.length)return '';
   const t=pd(today()),months=[];for(let i=5;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth()-i,1);months.push(d.getFullYear()+'-'+pad(d.getMonth()+1))}
   const all=Object.entries(DB.daily[S.mid]||{});
-  const rows=its.map(it=>`<tr><td>${esc(it.l)}${it.u&&it.t!=='bp'?' <span class="muted">'+esc(it.u)+'</span>':''}</td>${months.map(mo=>{const as=all.filter(([d])=>d.startsWith(mo)).map(([,x])=>agg(it,(x.v||{})[it.k])).filter(Boolean);
-    if(!as.length)return '<td>-</td>';return it.t==='bp'?`<td>${Math.round(avg(as.map(a=>a.s)))}/${Math.round(avg(as.map(a=>a.d)))}</td>`:`<td>${r1(avg(as.map(a=>a.v)))}</td>`}).join('')}</tr>`).join('');
-  return `<h2>월별 비교 <span class="muted" style="letter-spacing:0;font-weight:500">하루 평균</span></h2><div class="scroll"><table class="wk"><thead><tr><th>항목</th>${months.map(mo=>`<th>${+mo.slice(5)}월</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const rows=its.map(it=>`<tr><td>${esc(it.l)}${it.u&&it.t!=='bp'?' <span class="muted">'+esc(it.u)+'</span>':''}</td>${months.map(mo=>{const dv=all.filter(([d])=>d.startsWith(mo)).map(([,x])=>(x.v||{})[it.k]);
+    if(isSer(it)){const rs=dv.flatMap(v=>rdgs(it,v));if(!rs.length)return '<td>-</td>';const hn=rs.filter(r=>rdHot(it,r)).length;
+      if(it.t==='bp'){const ss=rs.map(r=>+r.s),ds=rs.map(r=>+r.d);return `<td class="${hn?'hot':''}">${Math.min(...ss)}~${Math.max(...ss)} / ${Math.min(...ds)}~${Math.max(...ds)}</td>`}
+      const xs=rs.map(r=>+r.v);return `<td class="${hn?'hot':''}">${Math.min(...xs)}~${Math.max(...xs)}</td>`}
+    const as=dv.map(v=>agg(it,v)).filter(Boolean);if(!as.length)return '<td>-</td>';const xs=as.map(a=>a.v);return `<td>${Math.min(...xs)}~${Math.max(...xs)}</td>`}).join('')}</tr>`).join('');
+  return `<h2>월별 비교 <span class="muted" style="letter-spacing:0;font-weight:500">최저~최고</span></h2><div class="scroll"><table class="wk"><thead><tr><th>항목</th>${months.map(mo=>`<th>${+mo.slice(5)}월</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="note">혈압은 수축기 범위 / 이완기 범위예요. 측정 항목은 그 달의 측정값, 합계 항목은 하루 합계의 범위예요.</p>`;
 }
 
 /* ---------- 병원 ---------- */
@@ -674,11 +851,11 @@ function itemForm(m,idx){
    <label>기록 방식<select name="t">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}" ${it.t===k?'selected':''}>${l}</option>`).join('')}</select></label>
    <div class="two" data-for="num"><label>단위<input name="u" value="${esc(it.u||'')}" placeholder="예) ml, 회, kg"></label><label>하루 계산<select name="agg">${Object.entries(AGG).map(([k,l])=>`<option value="${k}" ${it.agg===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
    <div class="two" data-for="num bp"><label><span data-bp="정상 최소 (수축기)">정상 최소</span><input name="lo" inputmode="decimal" value="${esc(it.lo??'')}"></label><label><span data-bp="정상 최대 (수축기)">정상 최대</span><input name="hi" inputmode="decimal" value="${esc(it.hi??'')}"></label></div>
-   <label data-for="num">선택 목록 (쉼표로 구분)<input name="sv" inputmode="decimal" value="${esc((it.sv||[]).join(', '))}" placeholder="비우면 단위에 맞게 자동 (예: 50, 100, 150)"></label>
+   <label data-for="num count">선택 목록 (쉼표로 구분)<input name="sv" inputmode="decimal" value="${esc((it.sv||[]).join(', '))}" placeholder="비우면 단위에 맞게 자동 (예: 50, 100, 150)"></label>
    <label data-for="bp">이완기 정상 최대<input name="dhi" inputmode="numeric" value="${esc(it.dhi??'')}"></label>
    <label style="display:flex;align-items:center;gap:10px;color:var(--ink)"><input type="checkbox" name="pin" ${it.pin?'checked':''} style="width:22px;min-height:22px;height:22px;accent-color:var(--ink);appearance:auto;-webkit-appearance:checkbox">오늘 화면 위쪽에 크게 보기 (최대 4개)</label>
    <label data-for="checks" style="display:flex;align-items:center;gap:10px;color:var(--ink)"><input type="checkbox" name="src" ${it.src==='meds'?'checked':''} style="width:22px;min-height:22px;height:22px;accent-color:var(--ink);appearance:auto;-webkit-appearance:checkbox">건강정보의 복용 약 목록으로 체크하기</label>
-   <label data-for="checks select">선택지 (쉼표로 구분)<input name="o" value="${esc((it.o||[]).join(', '))}" placeholder="예) 아침, 점심, 저녁"></label>
+   <label data-for="checks select times stool">선택지 (쉼표로 구분)<input name="o" value="${esc((it.o||[]).join(', '))}" placeholder="예) 아침, 점심, 저녁"></label>
    <div><p class="muted" style="margin:0 0 8px;font-weight:600">아이콘</p><div class="iconpick">${ICONS.map(n=>`<button type="button" class="opt" data-ic="${n}" aria-pressed="${it.ic===n}" aria-label="${n}">${ic(n)}</button>`).join('')}</div></div>
    <p class="note" style="margin:0">정상 범위를 넣으면 벗어난 값이 빨간색으로 표시돼요. 범위는 주치의와 상의해서 정하세요.</p>
    <div class="acts">${isNew?'':`<button type="button" class="btn left" id="idel" style="color:var(--red)">${ic('trash')}삭제</button>`}<button type="button" class="btn" data-act="close">취소</button><button class="btn k">저장</button></div></form>`);
@@ -689,11 +866,27 @@ function itemForm(m,idx){
   if(!isNew)$('#idel').onclick=()=>confirmBox(`‘${it.l}’ 항목을 삭제할까요?`,'지금까지 기록한 값은 지워지지 않고 화면에서만 사라져요.',()=>{snap();const n=[...its];n.splice(idx,1);saveMember({items:n});toast('항목을 삭제했어요',true)});
   f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));if(!d.l.trim()){toast('이름을 입력해 주세요');return}
     const o=d.o.split(',').map(s=>s.trim()).filter(Boolean);
-    if((d.t==='checks'||d.t==='select')&&!o.length&&!(d.t==='checks'&&d.src)){toast('선택지를 하나 이상 입력해 주세요');return}
+    if((d.t==='checks'||d.t==='select'||d.t==='times'||d.t==='stool')&&!o.length&&!(d.t==='checks'&&d.src)){toast('선택지를 하나 이상 입력해 주세요');return}
     const ni={k:isNew?'c'+uid():it.k,l:d.l.trim(),t:d.t,ic:icn};if(d.pin)ni.pin=true;
     if(d.t==='num'||d.t==='bp'){ni.u=d.t==='bp'?'mmHg':d.u.trim();if(d.t==='num'){ni.agg=d.agg;const sv=String(d.sv||'').split(',').map(x=>num(x.trim())).filter(x=>x!=null);if(sv.length)ni.sv=sv}const lo=num(d.lo),hi=num(d.hi);if(lo!=null)ni.lo=lo;if(hi!=null)ni.hi=hi;if(d.t==='bp'&&num(d.dhi)!=null)ni.dhi=num(d.dhi)}
-    if(d.t==='checks'||d.t==='select')ni.o=o;if(d.t==='checks'&&d.src)ni.src='meds';
+    if(['checks','select','times','stool'].includes(d.t))ni.o=o;
+    if(['count','times','stool'].includes(d.t))ni.u='회';if(d.t==='sleep')ni.u='시간';
+    if(d.t==='count'){const sv=String(d.sv||'').split(',').map(x=>num(x.trim())).filter(x=>x!=null);if(sv.length)ni.sv=sv}
+    if(d.t==='intake'&&it.foods)ni.foods=it.foods;if(d.t==='checks'&&d.src)ni.src='meds';
     const n=[...its];if(isNew)n.push(ni);else n[idx]=ni;saveMember({items:n});closeSheet();toast('저장했어요')});
+}
+
+function foodsForm(m,k){
+  const idx=items(m).findIndex(x=>x.k===k);if(idx<0)return;let rows=clone(foodsOf(items(m)[idx]));
+  const harvest=()=>{rows=[...document.querySelectorAll('#fdform .lrow')].map(r=>({n:r.querySelector('[name=n]').value.trim(),u:r.querySelector('[name=u]').value,sv:String(r.querySelector('[name=sv]').value||'').split(',').map(x=>num(x.trim())).filter(x=>x!=null)})).map(r=>{if(!r.sv.length)delete r.sv;return r})};
+  const draw=()=>{$('#fdrows').innerHTML=rows.map((r,i)=>`<div class="lrow"><div class="two"><label>음식<input name="n" value="${esc(r.n||'')}" placeholder="예) 두유"></label><label>단위<select name="u">${(UNITS.includes(r.u)?UNITS:[r.u,...UNITS]).map(u=>`<option value="${esc(u)}" ${u===r.u?'selected':''}>${esc(unitL(u))}</option>`).join('')}</select></label></div><label>선택값 (쉼표로 구분, 비우면 단위 기본값)<input name="sv" inputmode="decimal" value="${esc((r.sv||[]).join(', '))}" placeholder="예) 50, 100, 150"></label><button type="button" class="ib" data-rm="${i}" aria-label="삭제">${ic('trash')}</button></div>`).join('')};
+  openSheet(`<h3>음식·선택값 관리</h3><p class="muted" style="margin-top:-6px">경구식에서 고를 음식과 단위예요. '직접 적기'는 글로 적는 칸이에요.</p><form class="form" id="fdform"><div id="fdrows" style="border-top:1.5px solid var(--rule)"></div><button type="button" class="btn" id="fdadd">${ic('plus')}음식 추가</button><div class="acts"><button type="button" class="btn left" id="fdreset">기본으로</button><button type="button" class="btn" data-act="close">취소</button><button class="btn k">저장</button></div></form>`);
+  draw();
+  $('#fdadd').onclick=()=>{harvest();rows.push({n:'',u:'ml'});draw();const ins=document.querySelectorAll('#fdrows [name=n]');ins[ins.length-1].focus()};
+  $('#fdreset').onclick=()=>{rows=clone(FOODS);draw()};
+  $('#fdrows').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;harvest();rows.splice(+b.dataset.rm,1);draw()});
+  $('#fdform').addEventListener('submit',e=>{e.preventDefault();harvest();const seen=new Set();const fs=rows.filter(r=>r.n&&!seen.has(r.n)&&seen.add(r.n));if(!fs.length){toast('음식을 하나 이상 넣어 주세요');return}fs.sort((a,b)=>(a.u===''?1:0)-(b.u===''?1:0));
+    const n=[...items(m)];n[idx]=Object.assign({},n[idx],{foods:fs});saveMember({items:n});closeSheet();toast('음식 종류를 저장했어요')});
 }
 
 /* ---------- members & menu sheets ---------- */
@@ -758,15 +951,22 @@ $('#importFile').addEventListener('change',e=>{
 
 /* ---------- 응급요약 ---------- */
 function vEr(m){
-  const its=items(m).filter(it=>it.t!=='text'),all7=rangeDays(7).reverse(),narrow=window.innerWidth<600,days=narrow&&!S.erAll?all7.slice(0,3):all7,L=k=>Array.isArray(m[k])?m[k]:[];
+  const its=items(m).filter(it=>it.t!=='text'),all7=rangeDays(7).reverse(),narrow=window.innerWidth<600,ED=S.erDays||(narrow?3:7),days=rangeDays(ED).reverse(),L=k=>Array.isArray(m[k])?m[k]:[];
   const memoIts=items(m).filter(it=>it.t==='text'),memos=[];
   all7.forEach(d=>memoIts.forEach(it=>{const t=((dayDoc(d)||{}).v||{})[it.k];if(has(it,t))memos.push([d,t])}));
   const recent=sortV().slice(0,5),a=age(m.birth);
   const cell=(it,v)=>{if(it.t==='checks')return has(it,v)?`<td>${esc(chkTxt(it,v))}</td>`:'<td>-</td>';
     if(it.t==='select')return has(it,v)?`<td>${esc(v)}</td>`:'<td>-</td>';
-    const g=agg(it,v);if(!g)return '<td>-</td>';let t=aggTxt(it,g,true);
-    if((it.t==='num'&&it.agg==='avg'&&g.n>1&&num(it.hi)!=null&&g.mx>+it.hi)||(it.t==='bp'&&g.hot&&g.mx>g.s))t+=` (최고 ${g.mx})`;
-    return `<td class="${g.hot?'hot':''}">${esc(t)}</td>`};
+    if(it.t==='sleep'&&has(it,v))return `<td><span class="rdl"><b>총 ${esc(hm(sleepMin(v)))}</b></span>${v.map(q=>`<span class="rdl"><small>${esc(slTxt(q))}</small></span>`).join('')}</td>`;
+    if(SPEC.includes(it.t))return has(it,v)?`<td>${esc(dayTxt(it,v))}</td>`:'<td>-</td>';
+    if(it.t==='intake')return has(it,v)?`<td>${esc(intakeSum(v,it))}</td>`:'<td>-</td>';
+    if(isSer(it)){const rs=rdgs(it,v);if(!rs.length)return '<td>-</td>';return `<td>${rs.map(r=>`<span class="rdl ${rdHot(it,r)?'hotx':''}"><small>${esc(r.t)}</small> ${esc(rdTxt(it,r))}</span>`).join('')}</td>`}
+    const g=agg(it,v);if(!g)return '<td>-</td>';return `<td class="${g.hot?'hot':''}">${esc(aggTxt(it,g,true))}</td>`};
+  const dv=(d,it)=>((dayDoc(d)||{}).v||{})[it.k];
+  const trows=its.map(it=>{if(it.t!=='intake')return `<tr><td>${esc(it.l)}${it.u&&it.t!=='bp'?' <span class="muted">'+esc(it.u)+'</span>':''}</td>${days.map(d=>cell(it,dv(d,it))).join('')}</tr>`;
+    const ks=intakeKeys(it,days.map(d=>dv(d,it)));
+    if(!ks.length)return `<tr><td>${esc(it.l)}</td>${days.map(()=>'<td>-</td>').join('')}</tr>`;
+    return `<tr class="grp"><td colspan="${days.length+1}">${esc(it.l)} <span class="muted">하루 합계</span></td></tr>`+ks.map(([n,u])=>`<tr class="sub"><td>${esc(n)}${u?' <span class="muted">'+esc(u)+'</span>':''}</td>${days.map(d=>{const x=iobj(dv(d,it))[n];return x===''||x==null?'<td>-</td>':`<td>${esc(x)}</td>`}).join('')}</tr>`).join('')}).join('');
   return `<section class="erh"><div class="small">요약 · ${today().replace(/-/g,'.')}</div><div class="big word" style="margin-top:14px">${esc(nm(m))}</div>
    <div class="tags">${[a!==''?a+'세':'',m.sex,m.blood?m.blood+'형':''].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
    <div class="alg ${m.allergy?'':'none'}">${ic('alert')}${m.allergy?'알레르기 · '+esc(m.allergy):'알레르기 없음 / 미입력'}</div></section>
@@ -774,9 +974,9 @@ function vEr(m){
   <h2>지금 상태 · 최근 변화</h2><textarea id="erNote" placeholder="예) 3일 전부터 37.8~38.5도 발열, 가래 증가, 경관식 역류 2회">${esc(m.erNote||'')}</textarea>
   <h2>현재 지병</h2><div style="border-top:1.5px solid var(--rule)">${L('conds').length?L('conds').map(r=>`<div class="li"><b>${esc(r.a)}</b><span>${[r.b,r.c].filter(Boolean).map(esc).join(' · ')}</span></div>`).join(''):'<div class="li"><span>입력 없음</span></div>'}</div>
   <h2>복용 약</h2>${L('meds').length?`<table class="stack"><thead><tr><th>약</th><th>용량</th><th>시간</th><th>목적</th></tr></thead><tbody>${L('meds').map(r=>`<tr><td><b>${esc(r.a)}</b></td><td>${esc(r.b||'')}</td><td>${esc(r.c||'')}</td><td>${esc(r.d||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="li" style="border-top:1.5px solid var(--rule)"><span>입력 없음</span></div>'}
-  <h2>최근 ${days.length}일 상태 ${narrow?`<button class="btn sm noprint" data-act="erall">${S.erAll?'3일만 보기':'7일 모두 보기'}</button>`:'<span class="muted" style="letter-spacing:0;font-weight:500">최근 날짜가 왼쪽</span>'}</h2>
-  <div class="scroll"><table class="wk"><thead><tr><th>항목</th>${days.map(d=>`<th>${md(d)}(${wd(d)})</th>`).join('')}</tr></thead><tbody>${its.map(it=>`<tr><td>${esc(it.l)}${it.u&&it.t!=='bp'?' <span class="muted">'+esc(it.u)+'</span>':''}</td>${days.map(d=>cell(it,((dayDoc(d)||{}).v||{})[it.k])).join('')}</tr>`).join('')}</tbody></table></div>
-  <p class="note">혈압은 하루 평균, 섭취량·소변은 하루 합계예요. 빨간 값은 정상 범위를 벗어난 기록이에요.</p>
+  <h2>최근 ${days.length}일 상태 <span class="seg noprint" role="group" aria-label="기간">${[3,7,30].map(n=>`<button data-erdays="${n}" aria-pressed="${ED===n}">${n}일</button>`).join('')}</span></h2><p class="note" style="margin:0 0 8px">최근 날짜가 왼쪽이에요.</p>
+  <div class="scroll"><table class="wk"><thead><tr><th>항목</th>${days.map(d=>`<th>${md(d)}(${wd(d)})</th>`).join('')}</tr></thead><tbody>${trows}</tbody></table></div>
+  <p class="note">혈압·맥박·체온·산소포화도 같은 측정 항목은 잰 시간과 값을 그대로 적었어요. 섭취량·소변·경구식은 하루 합계예요. 빨간 값은 정상 범위를 벗어난 기록이에요.</p>
   ${memos.length?`<h2>최근 특이사항</h2><div style="border-top:1.5px solid var(--rule)">${memos.map(([d,t])=>`<div class="li"><b style="flex:none">${md(d)}</b><span style="color:var(--ink);white-space:pre-wrap">${esc(t)}</span></div>`).join('')}</div>`:''}
   <h2>최근 병원 이력</h2><div style="border-top:1.5px solid var(--rule)">${recent.length?recent.map(v=>`<div class="li"><b style="flex:none">${esc(String(v.date).replace(/-/g,'.'))}</b><span>${esc(v.type)}${v.type==='입원'?' ('+esc(stayTxt(v))+')':''} · ${esc(v.hosp||'')} ${esc(v.dept||'')}${v.result?' — '+esc(v.result):v.reason?' — '+esc(v.reason):''}</span></div>`).join(''):'<div class="li"><span>기록 없음</span></div>'}</div>
   <h2>가족력</h2><div style="border-top:1.5px solid var(--rule)">${L('fam').length?L('fam').map(r=>`<div class="li"><b>${esc(r.a)}</b><span>${esc(r.b||'')}</span></div>`).join(''):'<div class="li"><span>입력 없음</span></div>'}</div>
@@ -784,13 +984,16 @@ function vEr(m){
   <p class="note">가족이 기록한 내용을 정리한 화면이에요. 의학적 판단은 의료진에게 맡겨 주세요.</p>`;
 }
 function erText(m){
-  const L=k=>Array.isArray(m[k])?m[k]:[],days=rangeDays(7).reverse(),its=items(m).filter(it=>it.t!=='text'),a=age(m.birth);
+  const L=k=>Array.isArray(m[k])?m[k]:[],days=rangeDays(S.erDays||(window.innerWidth<600?3:7)).reverse(),its=items(m).filter(it=>it.t!=='text'),a=age(m.birth);
   const out=[`[${nm(m)} 건강 요약] ${today()} 기준`,[a!==''?a+'세':'',m.sex,m.blood?m.blood+'형':''].filter(Boolean).join(' / '),`알레르기: ${m.allergy||'없음/미입력'}`];
   if(m.erNote)out.push('','■ 최근 상태',m.erNote);
   out.push('','■ 지병',...(L('conds').length?L('conds').map(r=>'- '+[r.a,r.b,r.c].filter(Boolean).join(' / ')):['- 없음']));
   out.push('','■ 복용 약',...(L('meds').length?L('meds').map(r=>'- '+[r.a,r.b,r.c,r.d].filter(Boolean).join(' / ')):['- 없음']));
-  out.push('','■ 최근 7일 (최근 날짜부터)');
-  its.forEach(it=>{const p=days.map(d=>{const v=((dayDoc(d)||{}).v||{})[it.k];let t;if(it.t==='checks')t=has(it,v)?chkTxt(it,v):'-';else if(it.t==='select')t=has(it,v)?v:'-';else t=aggTxt(it,agg(it,v),true);return md(d)+' '+t});out.push(`- ${it.l}${it.u&&it.t!=='bp'?'('+it.u+')':''}: `+p.join(', '))});
+  out.push('',`■ 최근 ${days.length}일 (최근 날짜부터)`);
+  its.forEach(it=>{const dv=d=>((dayDoc(d)||{}).v||{})[it.k];
+    if(it.t==='intake'){const ks=intakeKeys(it,days.map(dv));if(!ks.length){out.push(`- ${it.l}: 기록 없음`);return}out.push(`- ${it.l} (하루 합계)`);ks.forEach(([n,u])=>out.push(`   · ${n}${u?'('+u+')':''}: `+days.filter(d=>{const x=iobj(dv(d))[n];return x!==''&&x!=null}).map(d=>md(d)+' '+iobj(dv(d))[n]).join(', ')));return}
+    if(isSer(it)){const ds=days.filter(d=>rdgs(it,dv(d)).length);if(!ds.length){out.push(`- ${it.l}: 기록 없음`);return}out.push(`- ${it.l}${it.u&&it.t!=='bp'?'('+it.u+')':''} 측정값`);ds.forEach(d=>out.push(`   · ${md(d)}: `+rdgs(it,dv(d)).map(r=>r.t+' '+rdTxt(it,r)+(rdHot(it,r)?'(!)':'')).join(', ')));return}
+    const p=days.filter(d=>has(it,dv(d))).map(d=>{const v=dv(d);let t;if(it.t==='checks')t=has(it,v)?chkTxt(it,v):'-';else if(it.t==='select')t=has(it,v)?v:'-';else if(SPEC.includes(it.t))t=dayTxt(it,v);else t=aggTxt(it,agg(it,v),true);return md(d)+' '+t});out.push(`- ${it.l}${it.u&&it.t!=='bp'?'('+it.u+')':''}: `+(p.length?p.join(', '):'기록 없음'))});
   const vs=sortV().slice(0,5);if(vs.length)out.push('','■ 최근 병원',...vs.map(v=>`- ${v.date} ${v.type}${v.type==='입원'?' ('+stayTxt(v)+')':''} ${v.hosp||''} ${v.dept||''} ${v.result||v.reason||''}`.replace(/\s+/g,' ').trim()));
   if(m.doctor)out.push('','다니는 병원: '+m.doctor);if(m.contact)out.push('보호자: '+m.contact);
   return out.join('\n');
@@ -827,9 +1030,13 @@ document.addEventListener('click',e=>{
   if(a==='print'){try{window.print()}catch(x){toast('이 화면에서는 인쇄할 수 없어요')}return}
   if(D.visit){const v=DB.visits.find(x=>x.id===D.visit);if(v)visitForm(v);return}
   if(D.vf){S.vf=D.vf;render();return}
+  if(D.foods){foodsForm(m,D.foods);return}
+  if(D.optk){S.optWhich=D.ow||'';optsSheet(D.optk);return}
+  if(D.tg){const x=items(m).find(y=>y.k===D.tg);if(!x)return;const o=optsOf(x)[+D.i],v=dayV(S.date),ob=Object.assign({},iobj(v[D.tg])),key=x.t==='times'?'c':'s',arr=Array.isArray(ob[key])?ob[key]:[];ob[key]=arr.includes(o)?arr.filter(y=>y!==o):[...arr,o];
+    if(x.t==='stool'&&ob[key].length&&!(+ob.n))ob.n=Math.max(1,ob[key].length);v[D.tg]=ob;saveDay(S.date,v);return}
   if(D.fold){S.closed.has(D.fold)?S.closed.delete(D.fold):S.closed.add(D.fold);saveClosed();render();return}
   if(a==='foldAll'){const ks=items(m).map(it=>it.k),all=ks.every(k=>S.closed.has(k));ks.forEach(k=>all?S.closed.delete(k):S.closed.add(k));saveClosed();render();return}
-  if(a==='erall'){S.erAll=!S.erAll;render();return}
+  if(D.erdays){S.erDays=+D.erdays;render();return}
   if(D.range){S.range=+D.range;render();return}
   if(D.list){listForm(m,D.list);return}
   if(D.item){itemForm(m,+D.item);return}
@@ -849,16 +1056,32 @@ view.addEventListener('submit',e=>{
   if(e.target.id==='startForm'){e.preventDefault();addMember(Object.fromEntries(new FormData(e.target)));return}
   const f=e.target.closest('form.add');if(!f)return;e.preventDefault();
   const m=member(),k=f.dataset.k,it=items(m).find(x=>x.k===k);if(!it)return;
-  const t=f.t.value||nowT(),v=dayV(S.date),arr=Array.isArray(v[k])?v[k]:[];
-  if(it.t==='bp'){const s=num(f.s.value),d=num(f.d.value);if(s==null||d==null){toast('수축기와 이완기를 모두 입력해 주세요');return}arr.push({t,s,d})}
+  const t=(f.t&&f.t.value)||nowT(),v=dayV(S.date),arr=Array.isArray(v[k])?v[k]:[];
+  if(it.t==='intake')return;
+  if(it.t==='sleep'){const a=f.a.value,b2=f.b.value;if(!a||!b2){toast('잠든 시각과 깬 시각을 넣어 주세요');return}if(a===b2){toast('두 시각이 같아요');return}arr.push({a,b:b2});arr.sort((x,y)=>String(x.a).localeCompare(String(y.a)));v[k]=arr;saveDay(S.date,v);return}
+  else if(it.t==='bp'){const s=num(f.s.value),d=num(f.d.value);if(s==null||d==null){toast('수축기와 이완기를 모두 입력해 주세요');return}arr.push({t,s,d})}
   else{const raw=f.v.value==='x'&&f.vx?f.vx.value:f.v.value;const x=num(String(raw).replace(',','.'));if(x==null){toast('숫자를 입력해 주세요');return}arr.push({t,v:x})}
   arr.sort((a,b)=>String(a.t).localeCompare(String(b.t)));v[k]=arr;saveDay(S.date,v);
 });
 view.addEventListener('change',e=>{
   const el=e.target;
+  if(el.dataset.set){const k=el.dataset.set,f=el.dataset.f;
+    if(el.tagName==='SELECT'&&el.value==='x'){const d=el.parentNode.querySelector('[data-direct]');if(d){d.hidden=false;d.focus()}return}
+    const v=dayV(S.date),raw=el.value.trim();
+    if(f==='cnt'){if(raw==='')delete v[k];else{const x=num(raw);if(x==null){toast('숫자를 입력해 주세요');return}v[k]=x}}
+    else{const ob=Object.assign({},iobj(v[k]));if(f==='m')ob.m=raw;else{const x=raw===''?0:num(raw);if(x==null){toast('숫자를 입력해 주세요');return}ob[f]=x}v[k]=ob}
+    saveDay(S.date,v);return}
+  if(el.dataset.food){const k=el.dataset.food,fn=el.dataset.fn;
+    if(el.tagName==='SELECT'&&el.value==='x'){const d=el.parentNode.querySelector('[data-direct]');if(d){d.hidden=false;d.focus()}return}
+    const m=member(),it=items(m).find(x=>x.k===k);if(!it)return;const fd=foodsOf(it).find(x=>x.n===fn);
+    const v=dayV(S.date),o=Object.assign({},iobj(v[k]));let raw=el.value.trim();
+    if(raw==='')delete o[fn];else if(fd&&fd.u){const x=num(raw.replace(',','.'));if(x==null){toast('숫자를 입력해 주세요');return}o[fn]=x}else o[fn]=raw;
+    v[k]=o;saveDay(S.date,v);return}
+  if(el.name==='f'&&el.tagName==='SELECT'&&el.form&&el.form.classList.contains('add')){const m=member(),it=items(m).find(x=>x.k===el.form.dataset.k);const box=el.form.querySelector('.amt');if(it&&box){box.innerHTML=amtHtml(it,el.value);const fi=box.querySelector('select,input');if(fi)fi.focus()}return}
+  if(el.dataset.vx&&el.form){const vx=el.form[el.dataset.vx];if(vx){vx.hidden=el.value!=='x';if(!vx.hidden)vx.focus()}return}
   if(el.name==='v'&&el.tagName==='SELECT'){const vx=el.form&&el.form.vx;if(vx){vx.hidden=el.value!=='x';if(!vx.hidden)vx.focus()}return}
   if(el.id==='dpick'){if(el.value){S.date=el.value>today()?today():el.value;S.open=null;render()}return}
-  if(el.dataset.text){const v=dayV(S.date);v[el.dataset.text]=el.value;saveDay(S.date,v,true);const r=el.closest('.rl');if(r){const sm=r.querySelector('.val');const s=el.value.trim();sm.textContent=s?s.split('\n')[0]:'—';sm.classList.toggle('no',!s)}toast('메모를 저장했어요');return}
+  if(el.dataset.text){const v=dayV(S.date);v[el.dataset.text]=el.value;saveDay(S.date,v,true);const r=el.closest('.rl');if(r&&r.querySelector('.val')){const sm=r.querySelector('.val');const s=el.value.trim();sm.textContent=s?s.split('\n')[0]:'—';sm.classList.toggle('no',!s)}toast('메모를 저장했어요');return}
   if(el.id==='erNote'){const m=member();if(!m)return;m.erNote=el.value;m.at=Date.now();persist();toast('저장했어요')}
 });
 
