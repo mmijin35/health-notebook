@@ -21,7 +21,15 @@ const Ico = ({ n }) => html`<span className="ico"><${I} n=${n} /></span>`;
 /* ---------- 공통 ---------- */
 let UI = {}; /* toast, open(sheet), close */
 const caps = {}; const cap = n => caps[n] = caps[n] || (async () => { try { return window.claude && claude.use ? await claude.use(n) : null; } catch (e) { return null; } })();
-async function saveFile(filename, data) { const d = await cap('downloads'); if (!d) { UI.toast('여기서는 파일을 저장할 수 없어요. Claude에 로그인한 상태로 열어 주세요.'); return false; } try { await d.save({ filename, data }); return true; } catch (e) { UI.toast('저장하지 않았어요.'); return false; } }
+/* Claude 밖(깃허브 페이지 등): 휴대폰은 공유 창, 그 밖에는 내려받기 */
+async function saveHere(filename, data) {
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare) {
+    const file = new File([data], filename, { type: data.type });
+    if (navigator.canShare({ files: [file] })) try { await navigator.share({ files: [file] }); return true; } catch (e) { if (e && e.name === 'AbortError') { UI.toast('저장하지 않았어요.'); return false; } }
+  }
+  const a = document.createElement('a'), url = URL.createObjectURL(data); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); return true;
+}
+async function saveFile(filename, data) { const d = await cap('downloads'); if (!d && !window.claude) return saveHere(filename, data); if (!d) { UI.toast('여기서는 파일을 저장할 수 없어요. Claude에 로그인한 상태로 열어 주세요.'); return false; } try { await d.save({ filename, data }); return true; } catch (e) { UI.toast('저장하지 않았어요.'); return false; } }
 const Opt = ({ on, onClick, children, ...p }) => html`<button type="button" className="opt" aria-pressed=${!!on} onClick=${onClick} ...${p}>${on && html`<${I} n="check" />`}${children}</button>`;
 const Link = ({ i, onClick, children }) => html`<button type="button" className="link" onClick=${onClick}><${I} n=${i || 'edit'} />${children}</button>`;
 /* 선택값 + 직접 입력 */
