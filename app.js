@@ -126,7 +126,7 @@ function Today({ m, date, setDate }) {
 function BlankSheet({ m }) {
   const [u, setU] = useState(null), cv = useRef();
   useEffect(() => { let url, dead; Paper.draw(m).then(async c => { cv.current = c; url = URL.createObjectURL(await Paper.blobOf(c, .8)); if (!dead) setU(url); }).catch(() => UI.toast('기록지를 만들지 못했어요')); return () => { dead = 1; if (url) URL.revokeObjectURL(url); }; }, []);
-  return html`<${Head} t="A4 건강 기록지" /><div className="form"><p className="sub">지금 켜 둔 항목과 선택값 그대로 만들어져요. PDF를 저장한 뒤 A4로 인쇄하세요.</p>
+  return html`<${Head} t="A4 건강 기록지" /><div className="form"><p className="sub">켜 둔 항목으로 만들어져요. 종이에서만 빼거나 넣고 싶은 항목은 설정의 항목 편집에서 바꿀 수 있어요. PDF를 저장한 뒤 A4로 인쇄하세요.</p>
     ${u ? html`<img className="pv" src=${u} alt="인쇄할 건강 기록지 미리보기" />` : html`<div className="note"><span className="spin" />기록지를 만들고 있어요</div>`}
     <div className="acts"><button className="btn pri" disabled=${!u} onClick=${async () => { if (await saveFile('오늘의 건강 기록지.pdf', await Paper.pdf(cv.current))) UI.toast('저장했어요'); }}><${I} n="save" />PDF 저장</button></div></div>`;
 }
@@ -357,6 +357,7 @@ function ItemEdit({ mid, k }) {
     ${txt && html`<div className="lab">${t === 'times' ? '때 선택값' : t === 'stool' ? '상태 선택값' : '선택값'}<${ListEdit} l=${arr(it.o)} set=${o => p({ o })} ph="새 선택값" /></div>`}
     ${numSv && html`<div className="lab">${t === 'times' ? '추가 횟수 선택값' : '숫자 선택값'}<${NumEdit} l=${arr(it.sv)} u=${it.u} set=${sv => p({ sv })} /></div>`}
     ${rng && html`<div className="two">${lim('lo', t === 'bp' ? '수축기 정상 최소' : '정상 최소')}${lim('hi', t === 'bp' ? '수축기 정상 최대' : '정상 최대')}</div>${t === 'bp' && lim('dhi', '이완기 정상 최대')}<p className="sub">범위를 벗어나면 빨간색으로 보여요. 기준은 주치의와 상의해 정하세요.</p>`}
+    <div className="li"><span className="g"><b>A4 기록지에 넣기</b><small>끄면 종이에는 안 나오고 앱에서만 기록해요.</small></span><button type="button" className="sw" role="switch" aria-label="A4 기록지에 넣기" aria-checked=${Paper.onPaper(it)} onClick=${() => p({ paper: !Paper.onPaper(it) })} /></div>
     <div className="lab">아이콘<div className="icp">${ICONS.map(n => html`<button type="button" className="opt" key=${n} aria-label=${n} aria-pressed=${it.ic === n} onClick=${() => p({ ic: n })}><${I} n=${n} /></button>`)}</div></div>
     <div className="acts">${!isNew && html`<${DelBtn} t=${`'${src.l}' 항목을 삭제할까요? 잠시 안 쓰는 거라면 설정에서 끄는 게 좋아요.`} onYes=${() => F.setMember(mid, { items: arr(F.member(mid).items).filter(i => i.k !== k) })} />`}<button className="btn pri" onClick=${save}>저장</button></div></div>`;
 }
