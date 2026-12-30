@@ -13,6 +13,7 @@ React 18과 htm을 CDN(unpkg)에서 불러옵니다. 빌드 단계가 없어서 
 | `core.js` | 기본 항목, 저장, 예전 기록 옮기기, 계정 동기화 |
 | `sheet.js` | A4 기록지 그리기, PDF, 사진에서 읽은 값 정리 |
 | `app.js` | 화면 (React 컴포넌트) |
+| `icon.svg`, `apple-touch-icon.png` | 앱 아이콘 (PNG는 아이폰 홈 화면용, SVG를 고치면 180×180으로 다시 만들기) |
 
 ## 내 컴퓨터에서 열기
 
